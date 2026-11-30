@@ -1,0 +1,16 @@
+{
+  "name": "minna-nihongo-study",
+  "version": "1.0.0",
+  "description": "大家說日語（大家的日本語 初級 I）互動式日語學習網頁專案",
+  "scripts": {
+    "dev": "python3 -m http.server 8080",
+    "start": "python3 -m http.server 8080"
+  },
+  "keywords": [
+    "japanese",
+    "minna-no-nihongo",
+    "flashcards",
+    "learning"
+  ],
+  "license": "MIT"
+}
