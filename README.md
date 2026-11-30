@@ -25,6 +25,7 @@
 AGY-NIHONGO/
 ├── index.html                   # Vite 入口 HTML
 ├── package.json                 # React + TypeScript + Vite 設定與腳本
+├── eslint.config.js             # ESLint 9 Flat Config（TypeScript + React Hooks）
 ├── tsconfig.json                # TypeScript 專案參考設定
 ├── tsconfig.app.json            # 應用程式嚴格型別編譯設定
 ├── tsconfig.node.json           # Vite 設定檔編譯設定
@@ -71,10 +72,13 @@ npm install
 # 2. 啟動 Vite 開發伺服器
 npm run dev
 
-# 3. 執行 TypeScript 型別檢查
+# 3. 執行 ESLint 程式碼品質檢查（自動修復可用 npm run lint:fix）
+npm run lint
+
+# 4. 執行 TypeScript 型別檢查
 npm run typecheck
 
-# 4. 建置正式版（輸出至 dist/）
+# 5. 建置正式版（輸出至 dist/）
 npm run build
 ```
 
