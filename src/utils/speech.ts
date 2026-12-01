@@ -37,8 +37,13 @@ export function stripRubyMarkup(html: string): string {
 
 export function speakJapanese(text: string, options: SpeakOptions = {}): void {
   if (!text) return;
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-    window.alert("您的瀏覽器目前不支援 Web Speech API 日語朗讀功能。");
+
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  if (!("speechSynthesis" in window)) {
+    alert("您的瀏覽器目前不支援 Web Speech API 日語朗讀功能。");
     return;
   }
 
