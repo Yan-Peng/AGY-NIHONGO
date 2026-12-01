@@ -7,12 +7,12 @@ test.describe("大家說日語學習網頁核心流程", () => {
     await page.reload();
   });
 
-  test("載入第 1 課並顯示 25 課側邊欄與單字列表", async ({ page }) => {
+  test("載入第 1 課並顯示 25 課全部已建置與單字列表", async ({ page }) => {
     await expect(
       page.getByRole("heading", { level: 1, name: "初次見面與自我介紹" }),
     ).toBeVisible();
     await expect(page.locator("#ready-lesson-count")).toHaveText(
-      "3 / 25 課已建置",
+      "25 / 25 課已建置",
     );
     await expect(page.locator(".lesson-nav-item")).toHaveCount(25);
     await expect(page.locator(".vocab-row")).toHaveCount(20);
@@ -69,7 +69,7 @@ test.describe("大家說日語學習網頁核心流程", () => {
     await expect(page.locator("#quiz-next-btn")).toBeVisible();
   });
 
-  test("搜尋側邊欄課程並檢視待擴充課次大綱", async ({ page }) => {
+  test("搜尋側邊欄課程並切換至第 14 課與第 25 課完整內容", async ({ page }) => {
     const searchInput = page.locator("#lesson-search-input");
     await searchInput.fill("て形");
 
@@ -82,11 +82,17 @@ test.describe("大家說日語學習網頁核心流程", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: /動詞「て形」/ }),
     ).toBeVisible();
-    await expect(page.locator(".upcoming-card")).toBeVisible();
+    await expect(page.locator(".vocab-row")).toHaveCount(14);
 
-    await page.locator("#jump-to-l1-btn").click();
+    await page.locator("#tab-grammar").click();
+    await expect(page.locator(".grammar-card")).toHaveCount(4);
+
+    // 切換至壓軸第 25 課
+    await searchInput.fill("たら");
+    await page.getByRole("button", { name: /L25.*假設條件/ }).click();
     await expect(
-      page.getByRole("heading", { level: 1, name: "初次見面與自我介紹" }),
+      page.getByRole("heading", { level: 1, name: /假設條件/ }),
     ).toBeVisible();
+    await expect(page.locator(".grammar-card")).toHaveCount(4);
   });
 });
