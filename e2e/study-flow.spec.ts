@@ -1,0 +1,92 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("大家說日語學習網頁核心流程", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
+    await page.evaluate(() => window.localStorage.clear());
+    await page.reload();
+  });
+
+  test("載入第 1 課並顯示 25 課側邊欄與單字列表", async ({ page }) => {
+    await expect(
+      page.getByRole("heading", { level: 1, name: "初次見面與自我介紹" }),
+    ).toBeVisible();
+    await expect(page.locator("#ready-lesson-count")).toHaveText(
+      "3 / 25 課已建置",
+    );
+    await expect(page.locator(".lesson-nav-item")).toHaveCount(25);
+    await expect(page.locator(".vocab-row")).toHaveCount(20);
+  });
+
+  test("切換全域振假名／羅馬拼音偏好並保存於 LocalStorage", async ({
+    page,
+  }) => {
+    const furiganaBtn = page.locator("#toggle-furigana-btn");
+    const romajiBtn = page.locator("#toggle-romaji-btn");
+
+    await furiganaBtn.click();
+    await expect(page.locator("body")).toHaveClass(/hide-furigana/);
+    await expect(furiganaBtn).toHaveAttribute("aria-pressed", "false");
+
+    await romajiBtn.click();
+    await expect(page.locator("body")).toHaveClass(/hide-romaji/);
+
+    await page.reload();
+    await expect(page.locator("body")).toHaveClass(/hide-furigana/);
+    await expect(page.locator("body")).toHaveClass(/hide-romaji/);
+  });
+
+  test("翻面字卡互動與熟記進度更新", async ({ page }) => {
+    await page.getByRole("button", { name: "翻面字卡" }).click();
+
+    const card = page.locator("#active-flashcard");
+    await expect(card).not.toHaveClass(/is-flipped/);
+    await card.click();
+    await expect(card).toHaveClass(/is-flipped/);
+
+    await page.getByRole("button", { name: "標記為已熟記" }).click();
+    await expect(page.locator("#lesson-hero")).toContainText("1 / 20 個已熟記");
+
+    await page.locator("#fc-next-btn").click();
+    await expect(card).not.toHaveClass(/is-flipped/);
+  });
+
+  test("文法重點遮蔽中文譯文與隨堂測驗互動", async ({ page }) => {
+    // 切換至文法重點
+    await page.locator("#tab-grammar").click();
+    await expect(page.locator(".grammar-card")).toHaveCount(5);
+
+    await page.locator("#toggle-zh-blur-btn").click();
+    await expect(page.locator("#grammar-stack")).toHaveClass(
+      /hide-translations/,
+    );
+
+    // 切換至隨堂測驗並作答第一題
+    await page.locator("#tab-quiz").click();
+    await expect(page.locator(".quiz-prompt")).toBeVisible();
+    await page.locator(".quiz-option-btn").first().click();
+    await expect(page.getByRole("status")).toBeVisible();
+    await expect(page.locator("#quiz-next-btn")).toBeVisible();
+  });
+
+  test("搜尋側邊欄課程並檢視待擴充課次大綱", async ({ page }) => {
+    const searchInput = page.locator("#lesson-search-input");
+    await searchInput.fill("て形");
+
+    const lesson14Btn = page.getByRole("button", {
+      name: /L14.*動詞「て形」/,
+    });
+    await expect(lesson14Btn).toBeVisible();
+    await lesson14Btn.click();
+
+    await expect(
+      page.getByRole("heading", { level: 1, name: /動詞「て形」/ }),
+    ).toBeVisible();
+    await expect(page.locator(".upcoming-card")).toBeVisible();
+
+    await page.locator("#jump-to-l1-btn").click();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "初次見面與自我介紹" }),
+    ).toBeVisible();
+  });
+});
