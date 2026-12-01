@@ -97,6 +97,15 @@ npm run test:e2e
 npm run build
 ```
 
+## GitHub Pages 自動部署
+
+- 線上預覽網址：https://yan-peng.github.io/AGY-NIHONGO/
+- 每次推送或合併 PR 至 `main` 分支時，[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) 會自動執行：
+  1. `npm run lint`（ESLint 檢查）
+  2. `npm test -- --ci`（Jest 單元測試）
+  3. `npm run build`（TypeScript 型別檢查與 Vite 打包，並設定 `VITE_BASE_PATH=/AGY-NIHONGO/`）
+  4. 透過 `actions/deploy-pages` 將 `dist/` 部署至 GitHub Pages（亦可於 GitHub Actions 頁面手動觸發 `workflow_dispatch`）。
+
 ## 如何新增第 4–25 課內容
 
 1. 複製 `src/data/lesson-template.ts` 為 `src/data/lesson-04.ts`（依課次命名）。
