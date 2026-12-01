@@ -26,14 +26,22 @@ AGY-NIHONGO/
 ├── index.html                   # Vite 入口 HTML
 ├── package.json                 # React + TypeScript + Vite 設定與腳本
 ├── eslint.config.js             # ESLint 9 Flat Config（TypeScript + React Hooks）
+├── jest.config.cjs              # Jest + React Testing Library 單元測試設定
+├── playwright.config.ts         # Playwright E2E 端對端測試設定
 ├── tsconfig.json                # TypeScript 專案參考設定
 ├── tsconfig.app.json            # 應用程式嚴格型別編譯設定
-├── tsconfig.node.json           # Vite 設定檔編譯設定
+├── tsconfig.node.json           # Vite / Playwright 設定檔編譯設定
+├── tsconfig.test.json           # Jest（ts-jest）專用 TypeScript 編譯設定
 ├── vite.config.ts               # Vite 建置設定（含相對路徑 base）
+├── e2e/
+│   └── study-flow.spec.ts       # Playwright 端對端核心流程測試
 └── src/
     ├── main.tsx                 # React 入口點
     ├── App.tsx                  # 主頁面框架、Hash 路由與全域偏好同步
     ├── vite-env.d.ts            # Vite 環境型別宣告
+    ├── test/
+    │   ├── setupTests.ts        # Jest 初始化（jest-dom 與 Web Speech Mock）
+    │   └── styleMock.cjs        # CSS 匯入 Mock
     ├── types/
     │   └── lesson.ts            # 課程、單字、文法、測驗與進度 TypeScript 型別
     ├── styles/
@@ -41,8 +49,8 @@ AGY-NIHONGO/
     │   ├── base.css             # 版面骨架、Header、響應式側邊欄與 Ruby 樣式
     │   └── components.css       # 單字表、3D 字卡、文法卡片、測驗 UI
     ├── utils/
-    │   ├── speech.ts            # Web Speech API 日語發音封裝
-    │   └── storage.ts           # LocalStorage 進度與設定讀寫
+    │   ├── speech.ts            # Web Speech API 日語發音封裝（含 speech.test.ts）
+    │   └── storage.ts           # LocalStorage 進度與設定讀寫（含 storage.test.ts）
     ├── hooks/
     │   └── useStudyStore.ts     # 學習進度與偏好設定 React Hook
     ├── components/
@@ -50,12 +58,12 @@ AGY-NIHONGO/
     │   ├── Header.tsx           # 頂部導覽列與全域偏好切換
     │   ├── Sidebar.tsx          # 25 課課程目錄與搜尋側邊欄
     │   ├── LessonHero.tsx       # 課程標題與即時進度統計列
-    │   ├── VocabView.tsx        # 單字表與 3D 翻面字卡檢視
+    │   ├── VocabView.tsx        # 單字表與 3D 翻面字卡（含 VocabView.test.tsx）
     │   ├── GrammarView.tsx      # 文法重點與例句解析檢視
-    │   ├── QuizView.tsx         # 隨堂互動測驗引擎
+    │   ├── QuizView.tsx         # 隨堂互動測驗引擎（含 QuizView.test.tsx）
     │   └── UpcomingLesson.tsx   # 第 4–25 課課程大綱與擴充指南
     └── data/
-        ├── index.ts             # 課程總覽與各課資料註冊入口
+        ├── index.ts             # 課程總覽與各課資料註冊入口（含 lessons.test.ts）
         ├── syllabus.ts          # 第 1–25 課課程大綱索引
         ├── lesson-01.ts         # 第 1 課完整資料
         ├── lesson-02.ts         # 第 2 課完整資料
@@ -63,7 +71,7 @@ AGY-NIHONGO/
         └── lesson-template.ts   # 新課程 TypeScript 擴充範本
 ```
 
-## 本機開發與建置
+## 本機開發與測試
 
 ```bash
 # 1. 安裝相依套件
@@ -78,7 +86,16 @@ npm run lint
 # 4. 執行 TypeScript 型別檢查
 npm run typecheck
 
-# 5. 建置正式版（輸出至 dist/）
+# 5. 執行 Jest 單元測試（監聽模式：npm run test:watch；覆蓋率：npm run test:coverage）
+npm test
+
+# 6. 首次執行 Playwright E2E 測試前，先安裝瀏覽器執行檔
+npx playwright install chromium
+
+# 7. 執行 Playwright 端對端測試（互動 UI 模式：npm run test:e2e:ui）
+npm run test:e2e
+
+# 8. 建置正式版（輸出至 dist/）
 npm run build
 ```
 
