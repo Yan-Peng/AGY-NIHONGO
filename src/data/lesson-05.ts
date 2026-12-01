@@ -1,0 +1,328 @@
+import type { LessonContent } from "../types/lesson";
+
+export const lesson05: LessonContent = {
+  id: 5,
+  vocab: [
+    {
+      id: "l5-v1",
+      ruby: "<ruby>行<rt>い</rt></ruby>きます",
+      kana: "いきます",
+      romaji: "ikimasu",
+      pos: "動詞",
+      meaning: "去",
+      note: "第 I 類動詞，目的地用助詞「へ」",
+      example:
+        "<ruby>京都<rt>きょうと</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きます。",
+    },
+    {
+      id: "l5-v2",
+      ruby: "<ruby>来<rt>き</rt></ruby>ます",
+      kana: "きます",
+      romaji: "kimasu",
+      pos: "動詞",
+      meaning: "來",
+      note: "第 III 類動詞（不規則變化）",
+      example:
+        "<ruby>日本<rt>にほん</rt></ruby>へ <ruby>来<rt>き</rt></ruby>ました。",
+    },
+    {
+      id: "l5-v3",
+      ruby: "<ruby>帰<rt>かえ</rt></ruby>ります",
+      kana: "かえります",
+      romaji: "kaerimasu",
+      pos: "動詞",
+      meaning: "回去、回家、回國",
+      note: "第 I 類動詞（注意雖為 e 段音仍屬 I 類）",
+      example: "うちへ <ruby>帰<rt>かえ</rt></ruby>ります。",
+    },
+    {
+      id: "l5-v4",
+      ruby: "<ruby>学校<rt>がっこう</rt></ruby>",
+      kana: "がっこう",
+      romaji: "gakkō",
+      pos: "名詞",
+      meaning: "學校",
+      note: "促音 っ ＋ 長音 う",
+      example:
+        "<ruby>バス<rt>ばす</rt></ruby>で <ruby>学校<rt>がっこう</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きます。",
+    },
+    {
+      id: "l5-v5",
+      ruby: "スーパー",
+      kana: "スーパー",
+      romaji: "sūpā",
+      pos: "名詞",
+      meaning: "超級市場",
+      note: "源自 supermarket",
+      example: "スーパーへ <ruby>行<rt>い</rt></ruby>きました。",
+    },
+    {
+      id: "l5-v6",
+      ruby: "<ruby>駅<rt>えき</rt></ruby>",
+      kana: "えき",
+      romaji: "eki",
+      pos: "名詞",
+      meaning: "車站",
+      note: "如 東京駅、大阪駅",
+      example:
+        "<ruby>歩<rt>ある</rt></ruby>いて <ruby>駅<rt>えき</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きます。",
+    },
+    {
+      id: "l5-v7",
+      ruby: "<ruby>飛行機<rt>ひこうき</rt></ruby>",
+      kana: "ひこうき",
+      romaji: "hikōki",
+      pos: "名詞",
+      meaning: "飛機",
+      note: "交通工具後接助詞「で」",
+      example:
+        "<ruby>飛行機<rt>ひこうき</rt></ruby>で <ruby>日本<rt>にほん</rt></ruby>へ <ruby>来<rt>き</rt></ruby>ました。",
+    },
+    {
+      id: "l5-v8",
+      ruby: "<ruby>電車<rt>でんしゃ</rt></ruby>",
+      kana: "でんしゃ",
+      romaji: "densha",
+      pos: "名詞",
+      meaning: "電車",
+      note: "地鐵為「地下鉄（ちかてつ）」",
+      example:
+        "<ruby>電車<rt>でんしゃ</rt></ruby>で <ruby>会社<rt>かいしゃ</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きます。",
+    },
+    {
+      id: "l5-v9",
+      ruby: "<ruby>新幹線<rt>しんかんせん</rt></ruby>",
+      kana: "しんかんせん",
+      romaji: "shinkansen",
+      pos: "名詞",
+      meaning: "新幹線",
+      note: "日本高速鐵路",
+      example:
+        "<ruby>新幹線<rt>しんかんせん</rt></ruby>で <ruby>東京<rt>とうきょう</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きます。",
+    },
+    {
+      id: "l5-v10",
+      ruby: "<ruby>自転車<rt>じてんしゃ</rt></ruby>",
+      kana: "じてんしゃ",
+      romaji: "jitensha",
+      pos: "名詞",
+      meaning: "腳踏車",
+      note: "通勤上學常用交通工具",
+      example:
+        "<ruby>自転車<rt>じてんしゃ</rt></ruby>で うちへ <ruby>帰<rt>かえ</rt></ruby>ります。",
+    },
+    {
+      id: "l5-v11",
+      ruby: "<ruby>歩<rt>ある</rt></ruby>いて",
+      kana: "あるいて",
+      romaji: "aruite",
+      pos: "片語",
+      meaning: "走路、步行",
+      note: "不加助詞「で」，直接接移動動詞",
+      example:
+        "<ruby>駅<rt>えき</rt></ruby>から <ruby>歩<rt>ある</rt></ruby>いて <ruby>帰<rt>かえ</rt></ruby>りました。",
+    },
+    {
+      id: "l5-v12",
+      ruby: "<ruby>家族<rt>かぞく</rt></ruby>／<ruby>友達<rt>ともだち</rt></ruby>",
+      kana: "かぞく、ともだち",
+      romaji: "kazoku / tomodachi",
+      pos: "名詞",
+      meaning: "家人／朋友",
+      note: "搭配同行助詞「と」；一個人則是「一人で（ひとりで）」",
+      example:
+        "<ruby>家族<rt>かぞく</rt></ruby>と <ruby>日本<rt>にほん</rt></ruby>へ <ruby>来<rt>き</rt></ruby>ました。",
+    },
+    {
+      id: "l5-v13",
+      ruby: "<ruby>先週<rt>せんしゅう</rt></ruby>／<ruby>今週<rt>こんしゅう</rt></ruby>／<ruby>来週<rt>らいしゅう</rt></ruby>",
+      kana: "せんしゅう、こんしゅう、らいしゅう",
+      romaji: "senshū / konshū / raishū",
+      pos: "時間名詞",
+      meaning: "上週／本週／下週",
+      note: "同樣規律：先月・今月・来月；去年・今年・来年",
+      example:
+        "<ruby>来週<rt>らいしゅう</rt></ruby> <ruby>京都<rt>きょうと</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きます。",
+    },
+    {
+      id: "l5-v14",
+      ruby: "いつ",
+      kana: "いつ",
+      romaji: "itsu",
+      pos: "疑問詞",
+      meaning: "什麼時候",
+      note: "「いつ」後面不可加助詞「に」",
+      example:
+        "いつ <ruby>日本<rt>にほん</rt></ruby>へ <ruby>来<rt>き</rt></ruby>ましたか。",
+    },
+  ],
+  grammar: [
+    {
+      id: "l5-g1",
+      title: "移動動詞與目的地助詞「へ」",
+      subtitle: "表達前往、來到或回到某個場所",
+      formula: "場所 ＋ へ ＋ 行きます／来ます／帰ります。",
+      explanation:
+        "助詞「へ」標示移動的方向或目的地，書寫時寫作「へ」，但發音固定唸作「え（e）」。",
+      tip: "若要表達「哪裡也不去」，使用「どこ［へ］も 行きません」（疑問詞＋も＋否定）。",
+      examples: [
+        {
+          ruby: "わたしは <ruby>京都<rt>きょうと</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きます。",
+          kana: "わたしは きょうとへ いきます。",
+          romaji: "Watashi wa Kyōto e ikimasu.",
+          zh: "我要去京都。",
+        },
+        {
+          ruby: "<ruby>日曜日<rt>にちようび</rt></ruby> どこも <ruby>行<rt>い</rt></ruby>きませんでした。",
+          kana: "にちようび どこも いきませんでした。",
+          romaji: "Nichiyōbi doko mo ikimasen deshita.",
+          zh: "星期天哪裡也沒去。",
+        },
+      ],
+    },
+    {
+      id: "l5-g2",
+      title: "交通工具助詞「で」",
+      subtitle: "表示搭乘何種交通工具移動",
+      formula: "交通工具 ＋ で ＋ 移動動詞",
+      explanation:
+        "在交通工具名詞後面加上助詞「で」，用來表示移動手段。詢問交通方式時用「何で（なんで）」。",
+      tip: "「走路」要直接說「歩いて（あるいて）」，不可說「歩いてで」。",
+      examples: [
+        {
+          ruby: "<ruby>電車<rt>でんしゃ</rt></ruby>で <ruby>会社<rt>かいしゃ</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きます。",
+          kana: "でんしゃで かいしゃへ いきます。",
+          romaji: "Densha de kaisha e ikimasu.",
+          zh: "搭電車去公司。",
+        },
+        {
+          ruby: "<ruby>駅<rt>えき</rt></ruby>から <ruby>歩<rt>ある</rt></ruby>いて <ruby>帰<rt>かえ</rt></ruby>りました。",
+          kana: "えきから あるいて かえりました。",
+          romaji: "Eki kara aruite kaerimashita.",
+          zh: "從車站走路回家了。",
+        },
+      ],
+    },
+    {
+      id: "l5-g3",
+      title: "同行者助詞「と」與「一人で」",
+      subtitle: "表達和誰一起做某事",
+      formula: "人／動物 ＋ と ＋ 動詞 ／ 一人で ＋ 動詞",
+      explanation:
+        "和他人一起行動時在對象後加「と」；若是獨自一人，則不用「と」，改用「一人で（ひとりで）」。",
+      tip: "詢問和誰一起去：だれと 行きますか。",
+      examples: [
+        {
+          ruby: "<ruby>家族<rt>かぞく</rt></ruby>と <ruby>日本<rt>にほん</rt></ruby>へ <ruby>来<rt>き</rt></ruby>ました。",
+          kana: "かぞくと にほんへ きました。",
+          romaji: "Kazoku to Nihon e kimashita.",
+          zh: "和家人一起來到日本。",
+        },
+        {
+          ruby: "<ruby>一人<rt>ひとり</rt></ruby>で <ruby>東京<rt>とうきょう</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きます。",
+          kana: "ひとりで とうきょうへ いきます。",
+          romaji: "Hitori de Tōkyō e ikimasu.",
+          zh: "一個人去東京。",
+        },
+      ],
+    },
+    {
+      id: "l5-g4",
+      title: "時間疑問詞「いつ」與日期讀法",
+      subtitle: "詢問事件發生的時間點",
+      formula: "いつ ＋ 動詞ますか／ましたか。",
+      explanation:
+        "「いつ」涵蓋年、月、日等各種時間刻度，且後方不可加助詞「に」。回應具體日期時則在日期後加「に」（如 3月25日に）。",
+      tip: "1 日至 10 日為固有讀法：ついたち、ふつか、みっか、よっか、いつか、むいか、なのか、ようか、ここのか、とおか。",
+      examples: [
+        {
+          ruby: "いつ <ruby>日本<rt>にほん</rt></ruby>へ <ruby>来<rt>き</rt></ruby>ましたか。—— 3<ruby>月<rt>がつ</rt></ruby>25<ruby>日<rt>にち</rt></ruby>に <ruby>来<rt>き</rt></ruby>ました。",
+          kana: "いつ にほんへ きましたか。さんがつ にじゅうごにちに きました。",
+          romaji:
+            "Itsu Nihon e kimashita ka. — Sangatsu nijūgonichi ni kimashita.",
+          zh: "什麼時候來日本的？—— 3 月 25 日來的。",
+        },
+        {
+          ruby: "ミラーさんの <ruby>誕生日<rt>たんじょうび</rt></ruby>は いつですか。—— 10<ruby>月<rt>がつ</rt></ruby>6<ruby>日<rt>むいか</rt></ruby>です。",
+          kana: "ミラーさんの たんじょうびは いつですか。じゅうがつ むいかです。",
+          romaji: "Mirā-san no tanjōbi wa itsu desu ka. — Jūgatsu muika desu.",
+          zh: "米勒先生的生日是什麼時候？—— 10 月 6 日。",
+        },
+      ],
+    },
+  ],
+  quiz: [
+    {
+      id: "l5-q1",
+      category: "助詞練習",
+      prompt: "わたしは 新幹線（　）東京へ 行きます。",
+      subprompt: "表示搭乘新幹線應填入哪個助詞？",
+      audio: "しんかんせんで とうきょうへ いきます。",
+      options: ["へ", "で", "と", "に"],
+      answer: 1,
+      explanation: "交通工具後面使用助詞「で」表示移動手段。",
+    },
+    {
+      id: "l5-q2",
+      category: "助詞練習",
+      prompt: "あした 友達（　）スーパーへ 行きます。",
+      subprompt: "表達「和朋友一起去」應填入？",
+      audio: "あした ともだちと スーパーへ いきます。",
+      options: ["と", "で", "へ", "を"],
+      answer: 0,
+      explanation: "與他人同行時使用助詞「と」。",
+    },
+    {
+      id: "l5-q3",
+      category: "文法句型",
+      prompt: "表達「走路回家」，最正確的說法是？",
+      subprompt: "注意「歩いて」不需要接助詞「で」。",
+      audio: "あるいて うちへ かえります。",
+      options: [
+        "歩いてで うちへ 帰ります。",
+        "歩いて うちへ 帰ります。",
+        "歩くで うちへ 帰ります。",
+        "歩いてへ うちへ 帰ります。",
+      ],
+      answer: 1,
+      explanation: "步行直接使用「歩いて＋移動動詞」，不可加「で」。",
+    },
+    {
+      id: "l5-q4",
+      category: "助詞練習",
+      prompt: "きのう どこ（　）行きませんでした。",
+      subprompt: "表達「昨天哪裡也沒去」。",
+      audio: "きのう どこも いきませんでした。",
+      options: ["は", "も", "で", "と"],
+      answer: 1,
+      explanation:
+        "「疑問詞＋も＋否定」表示全面否定，「どこも 行きませんでした」即哪裡也沒去。",
+    },
+    {
+      id: "l5-q5",
+      category: "發音與日期",
+      prompt: "日期「4日（四號）」的正確日語讀音是？",
+      subprompt: "區分 4 日（よっか）與 8 日（ようか）。",
+      audio: "よっか",
+      options: ["よんにち", "ようか", "よっか", "しにち"],
+      answer: 2,
+      explanation: "4日讀作「よっか」（含促音）；8日才讀作「ようか」（長音）。",
+    },
+    {
+      id: "l5-q6",
+      category: "文法判斷",
+      prompt: "想問「你什麼時候回國？」，正確的問句是？",
+      subprompt: "留意疑問詞「いつ」的助詞規則。",
+      audio: "いつ くにへ かえりますか。",
+      options: [
+        "いつに 国へ 帰りますか。",
+        "いつ 国へ 帰りますか。",
+        "何で 国へ 帰りますか。",
+        "どこ 国へ 帰りますか。",
+      ],
+      answer: 1,
+      explanation:
+        "「いつ」後面不可加助詞「に」，直接說「いつ 国へ 帰りますか」。",
+    },
+  ],
+};

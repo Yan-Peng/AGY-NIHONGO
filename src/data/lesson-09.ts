@@ -1,0 +1,323 @@
+import type { LessonContent } from "../types/lesson";
+
+export const lesson09: LessonContent = {
+  id: 9,
+  vocab: [
+    {
+      id: "l9-v1",
+      ruby: "わかります",
+      kana: "わかります",
+      romaji: "wakarimasu",
+      pos: "動詞",
+      meaning: "懂、理解",
+      note: "對象用助詞「が」（日本語が わかります）",
+      example:
+        "<ruby>日本語<rt>にほんご</rt></ruby>が <ruby>少<rt>すこ</rt></ruby>し わかります。",
+    },
+    {
+      id: "l9-v2",
+      ruby: "あります",
+      kana: "あります",
+      romaji: "arimasu",
+      pos: "動詞",
+      meaning: "有（擁有、時間、約定）",
+      note: "對象用助詞「が」（お金が あります）",
+      example: "きょうは <ruby>時間<rt>じかん</rt></ruby>が ありません。",
+    },
+    {
+      id: "l9-v3",
+      ruby: "<ruby>好<rt>す</rt></ruby>き［な］",
+      kana: "すき",
+      romaji: "suki",
+      pos: "な形容詞",
+      meaning: "喜歡的",
+      note: "對象用助詞「が」",
+      example:
+        "わたしは <ruby>音楽<rt>おんがく</rt></ruby>が <ruby>好<rt>す</rt></ruby>きです。",
+    },
+    {
+      id: "l9-v4",
+      ruby: "<ruby>嫌<rt>きら</rt></ruby>い［な］",
+      kana: "きらい",
+      romaji: "kirai",
+      pos: "な形容詞",
+      meaning: "討厭的",
+      note: "屬 な形容詞，否定為「嫌いじゃありません」",
+      example:
+        "<ruby>虫<rt>むし</rt></ruby>が <ruby>嫌<rt>きら</rt></ruby>いです。",
+    },
+    {
+      id: "l9-v5",
+      ruby: "<ruby>上手<rt>じょうず</rt></ruby>［な］",
+      kana: "じょうず",
+      romaji: "jōzu",
+      pos: "な形容詞",
+      meaning: "擅長的、拿手的",
+      note: "日語謙虛文化中通常不用於誇自己，多用來讚美他人",
+      example:
+        "<ruby>木村<rt>きむら</rt></ruby>さんは <ruby>料理<rt>りょうり</rt></ruby>が <ruby>上手<rt>じょうず</rt></ruby>です。",
+    },
+    {
+      id: "l9-v6",
+      ruby: "<ruby>下手<rt>へた</rt></ruby>［な］",
+      kana: "へた",
+      romaji: "heta",
+      pos: "な形容詞",
+      meaning: "不擅長的、笨拙的",
+      note: "多用於自謙，避免直接用來批評他人",
+      example:
+        "わたしは <ruby>歌<rt>うた</rt></ruby>が <ruby>下手<rt>へた</rt></ruby>です。",
+    },
+    {
+      id: "l9-v7",
+      ruby: "<ruby>料理<rt>りょうり</rt></ruby>",
+      kana: "りょうり",
+      romaji: "ryōri",
+      pos: "名詞",
+      meaning: "料理、烹飪",
+      note: "義大利料理：イタリア料理",
+      example:
+        "<ruby>日本料理<rt>にほんりょうり</rt></ruby>が <ruby>好<rt>す</rt></ruby>きです。",
+    },
+    {
+      id: "l9-v8",
+      ruby: "<ruby>音楽<rt>おんがく</rt></ruby>",
+      kana: "おんがく",
+      romaji: "ongaku",
+      pos: "名詞",
+      meaning: "音樂",
+      note: "古典音樂：クラシック、爵士：ジャズ",
+      example:
+        "どんな <ruby>音楽<rt>おんがく</rt></ruby>が <ruby>好<rt>す</rt></ruby>きですか。",
+    },
+    {
+      id: "l9-v9",
+      ruby: "<ruby>漢字<rt>かんじ</rt></ruby>",
+      kana: "かんじ",
+      romaji: "kanji",
+      pos: "名詞",
+      meaning: "漢字",
+      note: "平假名：ひらがな、片假名：カタカナ",
+      example: "<ruby>漢字<rt>かんじ</rt></ruby>が よく わかります。",
+    },
+    {
+      id: "l9-v10",
+      ruby: "<ruby>時間<rt>じかん</rt></ruby>／<ruby>用事<rt>ようじ</rt></ruby>／<ruby>約束<rt>やくそく</rt></ruby>",
+      kana: "じかん、ようじ、やくそく",
+      romaji: "jikan / yōji / yakusoku",
+      pos: "名詞",
+      meaning: "時間／事情／約定",
+      note: "常用於婉拒邀請的理由（用事がありますから）",
+      example:
+        "<ruby>友達<rt>ともだち</rt></ruby>と <ruby>約束<rt>やくそく</rt></ruby>が あります。",
+    },
+    {
+      id: "l9-v11",
+      ruby: "よく／だいたい／たくさん",
+      kana: "よく、だいたい、たくさん",
+      romaji: "yoku / daitai / takusan",
+      pos: "副詞",
+      meaning: "非常・充分／大概／很多",
+      note: "修飾肯定句的程度與數量副詞",
+      example: "<ruby>英語<rt>えいご</rt></ruby>が だいたい わかります。",
+    },
+    {
+      id: "l9-v12",
+      ruby: "<ruby>少<rt>すこ</rt></ruby>し／ぜんぜん",
+      kana: "すこし、ぜんぜん",
+      romaji: "sukoshi / zenzen",
+      pos: "副詞",
+      meaning: "一點點／完全不（接否定）",
+      note: "「ぜんぜん」後必接否定形式",
+      example: "<ruby>時間<rt>じかん</rt></ruby>が ぜんぜん ありません。",
+    },
+    {
+      id: "l9-v13",
+      ruby: "<ruby>早<rt>はや</rt></ruby>く",
+      kana: "はやく",
+      romaji: "hayaku",
+      pos: "副詞",
+      meaning: "早點、快點",
+      note: "由い形容詞「早い／速い」變化而來",
+      example:
+        "きょうは <ruby>早<rt>はや</rt></ruby>く <ruby>帰<rt>かえ</rt></ruby>ります。",
+    },
+    {
+      id: "l9-v14",
+      ruby: "どうして",
+      kana: "どうして",
+      romaji: "dōshite",
+      pos: "疑問詞",
+      meaning: "為什麼",
+      note: "回答時句尾常加上「〜から」",
+      example:
+        "どうして <ruby>早<rt>はや</rt></ruby>く <ruby>帰<rt>かえ</rt></ruby>りますか。",
+    },
+  ],
+  grammar: [
+    {
+      id: "l9-g1",
+      title: "喜好與擅長對象用助詞「が」",
+      subtitle: "搭配「好き・嫌い・上手・下手」的助詞規則",
+      formula:
+        "（人 は）＋ 名詞 ＋ が ＋ 好きです／嫌いです／上手です／下手です。",
+      explanation:
+        "中文常直譯成「喜歡～」，容易誤用「を」，但在日語中「好き・嫌い・上手・下手」皆為形容詞，其對象固定使用助詞「が」。",
+      tip: "形容自己擅長某事時，常用「〜が 好きです」或「少し できます」較顯自然謙虛。",
+      examples: [
+        {
+          ruby: "わたしは <ruby>イタリア料理<rt>いたりありょうり</rt></ruby>が <ruby>好<rt>す</rt></ruby>きです。",
+          kana: "わたしは イタリアりょうりが すきです。",
+          romaji: "Watashi wa Itaria ryōri ga suki desu.",
+          zh: "我喜歡義大利料理。",
+        },
+        {
+          ruby: "カリナさんは <ruby>絵<rt>え</rt></ruby>が <ruby>上手<rt>じょうず</rt></ruby>です。",
+          kana: "カリナさんは えが じょうずです。",
+          romaji: "Karina-san wa e ga jōzu desu.",
+          zh: "卡莉娜小姐很會畫畫。",
+        },
+      ],
+    },
+    {
+      id: "l9-g2",
+      title: "理解與擁有「〜が わかります／あります」",
+      subtitle: "表示能力理解與所有關係",
+      formula: "（人 は）＋ 名詞 ＋ が ＋ わかります／あります。",
+      explanation:
+        "動詞「わかります（懂、明白）」與「あります（有、擁有）」屬於狀態／能力動詞，對象同樣標示為助詞「が」，不可用「を」。",
+      tip: "比較：「日本語を 勉強します（動作→を）」vs「日本語が わかります（理解狀態→が）」。",
+      examples: [
+        {
+          ruby: "わたしは <ruby>日本語<rt>にほんご</rt></ruby>が <ruby>少<rt>すこ</rt></ruby>し わかります。",
+          kana: "わたしは にほんごが すこし わかります。",
+          romaji: "Watashi wa Nihongo ga sukoshi wakarimasu.",
+          zh: "我懂一點點日語。",
+        },
+        {
+          ruby: "<ruby>細<rt>こま</rt></ruby>かい お<ruby>金<rt>かね</rt></ruby>が ありますか。",
+          kana: "こまかい おかねが ありますか。",
+          romaji: "Komakai okane ga arimasu ka.",
+          zh: "您有零錢嗎？",
+        },
+      ],
+    },
+    {
+      id: "l9-g3",
+      title: "程度與數量副詞的肯否定搭配",
+      subtitle: "精準描述理解度與擁有量",
+      formula:
+        "肯定：よく・だいたい・たくさん・少し　｜　否定：あまり〜ない・ぜんぜん〜ない",
+      explanation:
+        "修飾「わかります」由高到低為：よく → だいたい → 少し → あまり（否定）→ ぜんぜん（否定）。修飾「あります」則用 たくさん／少し／あまり／ぜんぜん。",
+      tip: "「ぜんぜん」與「あまり」皆須與否定動詞呼應。",
+      examples: [
+        {
+          ruby: "<ruby>英語<rt>えいご</rt></ruby>が よく わかります。",
+          kana: "えいごが よく わかります。",
+          romaji: "Eigo ga yoku wakarimasu.",
+          zh: "非常精通英語。",
+        },
+        {
+          ruby: "<ruby>漢字<rt>かんじ</rt></ruby>が ぜんぜん わかりません。",
+          kana: "かんじが ぜんぜん わかりません。",
+          romaji: "Kanji ga zenzen wakarimasen.",
+          zh: "完全不懂漢字。",
+        },
+      ],
+    },
+    {
+      id: "l9-g4",
+      title: "原因理由「〜から、〜」與「どうして」",
+      subtitle: "說明因果關係：「因為〜所以〜」",
+      formula:
+        "原因句 ＋ から、結果句。　｜　どうして〜か。—— 〜から（です）。",
+      explanation:
+        "在說明理由的句子後加上接續助詞「から」，再接結果句。回答「どうして（為什麼）」的提問時，可以直接在理由句尾加上「から」。",
+      tip: "若要婉拒他人邀請，把理由放在前面加「から」非常禮貌自然。",
+      examples: [
+        {
+          ruby: "<ruby>時間<rt>じかん</rt></ruby>が ありませんから、<ruby>新聞<rt>しんぶん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>みません。",
+          kana: "じかんが ありませんから、しんぶんを よみません。",
+          romaji: "Jikan ga arimasen kara, shinbun o yomimasen.",
+          zh: "因為沒有時間，所以不看報紙。",
+        },
+        {
+          ruby: "どうして <ruby>早<rt>はや</rt></ruby>く <ruby>帰<rt>かえ</rt></ruby>りますか。—— <ruby>用事<rt>ようじ</rt></ruby>が ありますから。",
+          kana: "どうして はやく かえりますか。ようじが ありますから。",
+          romaji: "Dōshite hayaku kaerimasu ka. — Yōji ga arimasu kara.",
+          zh: "為什麼要提早回去呢？—— 因為有事情。",
+        },
+      ],
+    },
+  ],
+  quiz: [
+    {
+      id: "l9-q1",
+      category: "助詞練習",
+      prompt: "わたしは スポーツ（　）好きです。",
+      subprompt: "「好きです」的對象固定使用哪個助詞？",
+      audio: "わたしは スポーツが すきです。",
+      options: ["を", "が", "で", "に"],
+      answer: 1,
+      explanation:
+        "喜好與能力形容詞（好き・嫌い・上手・下手）的對象一律用助詞「が」。",
+    },
+    {
+      id: "l9-q2",
+      category: "助詞練習",
+      prompt: "ミラーさんは 日本語（　）少し わかります。",
+      subprompt: "「わかります」前面應填入哪個助詞？",
+      audio: "ミラーさんは にほんごが すこし わかります。",
+      options: ["を", "に", "が", "へ"],
+      answer: 2,
+      explanation: "能力與理解動詞「わかります」的對象使用助詞「が」。",
+    },
+    {
+      id: "l9-q3",
+      category: "副詞搭配",
+      prompt: "きょうは お金が（　　　）ありません。",
+      subprompt: "表達「今天完全沒錢」，選出與否定搭配的副詞。",
+      audio: "きょうは おかねが ぜんぜん ありません。",
+      options: ["よく", "だいたい", "たくさん", "ぜんぜん"],
+      answer: 3,
+      explanation: "「ぜんぜん」搭配否定形表示「完全不〜」。",
+    },
+    {
+      id: "l9-q4",
+      category: "文法句型",
+      prompt: "雨が 降ります（　　）、タクシーで 行きます。",
+      subprompt: "表示因果理由「因為下雨，所以搭計程車去」。",
+      audio: "あめが ふりますから、タクシーで いきます。",
+      options: ["が", "から", "まで", "と"],
+      answer: 1,
+      explanation: "接續助詞「から」置於原因句後方，表示「因為〜所以〜」。",
+    },
+    {
+      id: "l9-q5",
+      category: "疑問詞",
+      prompt:
+        "問：「（　　　）きのう 休みましたか。」答：「頭が 痛かったですから。」",
+      subprompt: "詢問原因理由應使用哪個疑問詞？",
+      audio: "どうして きのう やすみましたか。",
+      options: ["どんな", "どこ", "どうして", "いくら"],
+      answer: 2,
+      explanation: "詢問原因用「どうして（為什麼）」。",
+    },
+    {
+      id: "l9-q6",
+      category: "語用禮儀",
+      prompt: "想讚美對方「你的日語真好（很擅長）」時，應該使用哪個詞？",
+      subprompt: "選擇用來稱讚他人的形容詞。",
+      audio: "にほんごが じょうずですね。",
+      options: [
+        "上手（じょうず）",
+        "下手（へた）",
+        "嫌い（きらい）",
+        "少し（すこし）",
+      ],
+      answer: 0,
+      explanation: "「上手（じょうず）」用來稱讚他人擅長某件事。",
+    },
+  ],
+};

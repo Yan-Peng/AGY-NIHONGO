@@ -1,0 +1,328 @@
+import type { LessonContent } from "../types/lesson";
+
+export const lesson13: LessonContent = {
+  id: 13,
+  vocab: [
+    {
+      id: "l13-v1",
+      ruby: "<ruby>遊<rt>あそ</rt></ruby>びます",
+      kana: "あそびます",
+      romaji: "asobimasu",
+      pos: "動詞",
+      meaning: "玩耍、遊玩",
+      note: "第 I 類動詞",
+      example:
+        "<ruby>週末<rt>しゅうまつ</rt></ruby> <ruby>友達<rt>ともだち</rt></ruby>と <ruby>遊<rt>あそ</rt></ruby>びたいです。",
+    },
+    {
+      id: "l13-v2",
+      ruby: "<ruby>泳<rt>およ</rt></ruby>ぎます",
+      kana: "およぎます",
+      romaji: "oyogimasu",
+      pos: "動詞",
+      meaning: "游泳",
+      note: "第 I 類動詞",
+      example:
+        "プールへ <ruby>泳<rt>およ</rt></ruby>ぎに <ruby>行<rt>い</rt></ruby>きます。",
+    },
+    {
+      id: "l13-v3",
+      ruby: "<ruby>迎<rt>むか</rt></ruby>えます",
+      kana: "むかえます",
+      romaji: "mukaemasu",
+      pos: "動詞",
+      meaning: "迎接",
+      note: "第 II 類動詞",
+      example:
+        "<ruby>空港<rt>くうこう</rt></ruby>へ <ruby>友達<rt>ともだち</rt></ruby>を <ruby>迎<rt>むか</rt></ruby>えに <ruby>行<rt>い</rt></ruby>きます。",
+    },
+    {
+      id: "l13-v4",
+      ruby: "<ruby>疲<rt>つか</rt></ruby>れます",
+      kana: "つかれます",
+      romaji: "tsukaremasu",
+      pos: "動詞",
+      meaning: "疲累",
+      note: "第 II 類動詞，現在覺得累常說「疲れました」",
+      example: "きょうは とても <ruby>疲<rt>つか</rt></ruby>れました。",
+    },
+    {
+      id: "l13-v5",
+      ruby: "<ruby>結婚<rt>けっこん</rt></ruby>します",
+      kana: "けっこんします",
+      romaji: "kekkon shimasu",
+      pos: "動詞",
+      meaning: "結婚",
+      note: "對象用助詞「と」",
+      example:
+        "<ruby>来年<rt>らいねん</rt></ruby> <ruby>結婚<rt>けっこん</rt></ruby>したいです。",
+    },
+    {
+      id: "l13-v6",
+      ruby: "<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>します",
+      kana: "かいものします",
+      romaji: "kaimono shimasu",
+      pos: "動詞",
+      meaning: "購物、買東西",
+      note: "名詞部分「買い物」可直接接「に 行きます」",
+      example:
+        "デパートへ <ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>に <ruby>行<rt>い</rt></ruby>きます。",
+    },
+    {
+      id: "l13-v7",
+      ruby: "<ruby>散歩<rt>さんぽ</rt></ruby>します",
+      kana: "さんぽします",
+      romaji: "sanpo shimasu",
+      pos: "動詞",
+      meaning: "散步",
+      note: "散步經過的場所用助詞「を」（公園を 散歩します）",
+      example:
+        "<ruby>公園<rt>こうえん</rt></ruby>を <ruby>散歩<rt>さんぽ</rt></ruby>します。",
+    },
+    {
+      id: "l13-v8",
+      ruby: "ほしい",
+      kana: "ほしい",
+      romaji: "hoshii",
+      pos: "い形容詞",
+      meaning: "想要的（物品）",
+      note: "對象用助詞「が」（車が ほしいです）",
+      example: "<ruby>新<rt>あたら</rt></ruby>しい パソコンが ほしいです。",
+    },
+    {
+      id: "l13-v9",
+      ruby: "<ruby>広<rt>ひろ</rt></ruby>い／<ruby>狭<rt>せま</rt></ruby>い",
+      kana: "ひろい、せまい",
+      romaji: "hiroi / semai",
+      pos: "い形容詞",
+      meaning: "寬敞的／狹窄的",
+      note: "形容房間、道路或公園空間",
+      example:
+        "<ruby>広<rt>ひろ</rt></ruby>い <ruby>部屋<rt>へや</rt></ruby>が ほしいです。",
+    },
+    {
+      id: "l13-v10",
+      ruby: "<ruby>美術館<rt>びじゅつかん</rt></ruby>",
+      kana: "びじゅつかん",
+      romaji: "bijutsukan",
+      pos: "名詞",
+      meaning: "美術館",
+      note: "博物館為「博物館（はくぶつかん）」",
+      example:
+        "<ruby>美術館<rt>びじゅつかん</rt></ruby>へ <ruby>絵<rt>え</rt></ruby>を <ruby>見<rt>み</rt></ruby>に <ruby>行<rt>い</rt></ruby>きます。",
+    },
+    {
+      id: "l13-v11",
+      ruby: "<ruby>経済<rt>けいざい</rt></ruby>／<ruby>美術<rt>びじゅつ</rt></ruby>",
+      kana: "けいざい、びじゅつ",
+      romaji: "keizai / bijutsu",
+      pos: "名詞",
+      meaning: "經濟／美術",
+      note: "留學主修學科常見詞",
+      example:
+        "<ruby>日本<rt>にほん</rt></ruby>へ <ruby>美術<rt>びじゅつ</rt></ruby>の <ruby>勉強<rt>べんきょう</rt></ruby>に <ruby>来<rt>き</rt></ruby>ました。",
+    },
+    {
+      id: "l13-v12",
+      ruby: "のどが かわきます",
+      kana: "のどがかわきます",
+      romaji: "nodo ga kawakimasu",
+      pos: "片語",
+      meaning: "口渴",
+      note: "當下感到口渴時說過去式「のどが かわきました」",
+      example:
+        "のどが かわきましたから、<ruby>水<rt>みず</rt></ruby>を <ruby>飲<rt>の</rt></ruby>みたいです。",
+    },
+    {
+      id: "l13-v13",
+      ruby: "おなかが すきます",
+      kana: "おなかがすきます",
+      romaji: "onaka ga sukimasu",
+      pos: "片語",
+      meaning: "肚子餓",
+      note: "當下肚子餓說「おなかが すきました」",
+      example:
+        "おなかが すきましたね。<ruby>何<rt>なに</rt></ruby>か <ruby>食<rt>た</rt></ruby>べませんか。",
+    },
+    {
+      id: "l13-v14",
+      ruby: "どこか／<ruby>何<rt>なに</rt></ruby>か",
+      kana: "どこか、なにか",
+      romaji: "dokoka / nanika",
+      pos: "代名詞",
+      meaning: "某個地方／某樣東西",
+      note: "「疑問詞＋か」表示不確定的某個對象",
+      example:
+        "<ruby>夏休<rt>なつやす</rt></ruby>みに どこか <ruby>行<rt>い</rt></ruby>きたいです。",
+    },
+  ],
+  grammar: [
+    {
+      id: "l13-g1",
+      title: "想要某物「N が ほしいです」",
+      subtitle: "表達說話者想要某項具體物品或抽象事物",
+      formula: "（わたしは）＋ 名詞 ＋ が ＋ ほしいです。",
+      explanation:
+        "「ほしい」是い形容詞，表示想要某物（對象用助詞「が」）。否定為「ほしくないです」，過去式為「ほしかったです」。",
+      tip: "「ほしいです」主要表達第一人稱（我）的願望，或疑問句詢問第二人稱（你）。",
+      examples: [
+        {
+          ruby: "わたしは <ruby>新<rt>あたら</rt></ruby>しい カメラが ほしいです。",
+          kana: "わたしは あたらしい カメラが ほしいです。",
+          romaji: "Watashi wa atarashii kamera ga hoshii desu.",
+          zh: "我想要一台新相機。",
+        },
+        {
+          ruby: "<ruby>今<rt>いま</rt></ruby> <ruby>何<rt>なに</rt></ruby>が <ruby>一番<rt>いちばん</rt></ruby> ほしいですか。—— <ruby>時間<rt>じかん</rt></ruby>が ほしいです。",
+          kana: "いま なにが いちばん ほしいですか。じかんが ほしいです。",
+          romaji: "Ima nani ga ichiban hoshii desu ka. — Jikan ga hoshii desu.",
+          zh: "現在最想要什麼？—— 想要時間。",
+        },
+      ],
+    },
+    {
+      id: "l13-g2",
+      title: "想做某事「Vます形（去ます）＋ たいです」",
+      subtitle: "表達動作願望，並依照い形容詞規則變化",
+      formula: "動詞ます形（去ます） ＋ たいです／たくないです／たかったです。",
+      explanation:
+        "將動詞「ます形」去掉「ます」接上「たいです」，即可表示「想做〜」。變化方式與い形容詞完全相同，且原本他動詞的受詞助詞「を」可改用「が」強調願望對象。",
+      tip: "對長輩或客人不可直接問「コーヒーを 飲みたいですか」，應改用禮貌邀約「いかがですか／飲みませんか」。",
+      examples: [
+        {
+          ruby: "わたしは <ruby>沖縄<rt>おきなわ</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きたいです。",
+          kana: "わたしは おきなわへ いきたいです。",
+          romaji: "Watashi wa Okinawa e ikitai desu.",
+          zh: "我想去沖繩。",
+        },
+        {
+          ruby: "おなかが いたいですから、<ruby>何<rt>なに</rt></ruby>も <ruby>食<rt>た</rt></ruby>べたくないです。",
+          kana: "おなかが いたいですから、なにも たべたくないです。",
+          romaji: "Onaka ga itai desu kara, nanimo tabetakunai desu.",
+          zh: "因為肚子痛，什麼都不想吃。",
+        },
+      ],
+    },
+    {
+      id: "l13-g3",
+      title: "移動的目的「場所 へ Vます形／動作性名詞 に 行きます」",
+      subtitle: "說明前往某地的具體目的",
+      formula:
+        "場所 ＋ へ ＋ ［動詞ます形（去ます）／動作名詞］ ＋ に ＋ 行きます／来ます／帰ります。",
+      explanation:
+        "助詞「に」接在動詞ます形（去ます）或動作性名詞（如 買い物、散歩、美術の勉強）後方，用來標示移動的目的。",
+      tip: "動詞若帶有受詞，受詞保留在該動詞前，例如「神戸へ インド料理を 食べに 行きます」。",
+      examples: [
+        {
+          ruby: "<ruby>神戸<rt>こうべ</rt></ruby>へ インド<ruby>料理<rt>りょうり</rt></ruby>を <ruby>食<rt>た</rt></ruby>べに <ruby>行<rt>い</rt></ruby>きます。",
+          kana: "こうべへ インドりょうりを たべに いきます。",
+          romaji: "Kōbe e Indo ryōri o tabe ni ikimasu.",
+          zh: "去神戶吃印度料理。",
+        },
+        {
+          ruby: "<ruby>日本<rt>にほん</rt></ruby>へ <ruby>美術<rt>びじゅつ</rt></ruby>の <ruby>勉強<rt>べんきょう</rt></ruby>に <ruby>来<rt>き</rt></ruby>ました。",
+          kana: "にほんへ びじゅつの べんきょうに きました。",
+          romaji: "Nihon e bijutsu no benkyō ni kimashita.",
+          zh: "來日本學習美術。",
+        },
+      ],
+    },
+    {
+      id: "l13-g4",
+      title: "不特定對象「どこか／なにか」",
+      subtitle: "表達「某個地方／某樣東西」",
+      formula: "どこか［へ］＋ 動詞　｜　なにか［を］＋ 動詞",
+      explanation:
+        "在疑問詞後加上「か」構成不特定代名詞（どこか＝某地、なにか＝某物），其後的助詞「へ」與「を」在口語與書面皆常省略。",
+      tip: "常搭配邀約與願望使用：「のどが かわきました。なにか 飲みませんか」。",
+      examples: [
+        {
+          ruby: "<ruby>冬休<rt>ふゆやす</rt></ruby>みは どこか <ruby>行<rt>い</rt></ruby>きたいです。",
+          kana: "ふゆやすみは どこか いきたいです。",
+          romaji: "Fuyuyasumi wa dokoka ikitai desu.",
+          zh: "寒假想去某個地方玩。",
+        },
+        {
+          ruby: "おなかが すきましたから、<ruby>何<rt>なに</rt></ruby>か <ruby>食<rt>た</rt></ruby>べましょう。",
+          kana: "おなかが すきましたから、なにか たべましょう。",
+          romaji: "Onaka ga sukimashita kara, nanika tabemashō.",
+          zh: "肚子餓了，去吃點什麼吧。",
+        },
+      ],
+    },
+  ],
+  quiz: [
+    {
+      id: "l13-q1",
+      category: "助詞練習",
+      prompt: "わたしは 新しい 自転車（　）ほしいです。",
+      subprompt: "「ほしいです」前面應填入哪個助詞？",
+      audio: "わたしは あたらしい じてんしゃが ほしいです。",
+      options: ["を", "が", "に", "で"],
+      answer: 1,
+      explanation: "「ほしい」是い形容詞，想要的對象固定使用助詞「が」。",
+    },
+    {
+      id: "l13-q2",
+      category: "願望變化",
+      prompt: "「見ます（看）」變成「不想看」的正確形式是？",
+      subprompt: "「〜たい」依照い形容詞規則進行否定變化。",
+      audio: "みたくないです",
+      options: [
+        "見たいじゃありません",
+        "見たくないです",
+        "見ませんたいです",
+        "見たいくないです",
+      ],
+      answer: 1,
+      explanation: "「見たい」去「い」加「くないです」→ 見たくないです。",
+    },
+    {
+      id: "l13-q3",
+      category: "移動目的",
+      prompt: "デパートへ 靴を（　　　）に 行きます。",
+      subprompt: "「買います（買）」接在目的助詞「に」前應使用什麼形？",
+      audio: "デパートへ くつを かいに いきます。",
+      options: ["買う", "買い", "買って", "買います"],
+      answer: 1,
+      explanation:
+        "移動目的句型使用「動詞ます形去掉ます（買い）＋に＋行きます」。",
+    },
+    {
+      id: "l13-q4",
+      category: "助詞練習",
+      prompt: "毎朝 公園（　）散歩します。",
+      subprompt: "「散歩します」經過或移動的場所使用哪個助詞？",
+      audio: "まいあさ こうえんを さんぽします。",
+      options: ["に", "へ", "を", "が"],
+      answer: 2,
+      explanation: "「散歩します（散步）」所經過的空間使用助詞「を」。",
+    },
+    {
+      id: "l13-q5",
+      category: "會話應對",
+      prompt: "現在覺得「好口渴喔！」，最自然的日語說法是？",
+      subprompt: "注意感覺動詞表示當下狀態時使用的時態。",
+      audio: "のどが かわきました。",
+      options: [
+        "のどが かわきます。",
+        "のどが かわきました。",
+        "おなかが すきます。",
+        "のどが ほしいです。",
+      ],
+      answer: 1,
+      explanation:
+        "感到口渴、飢餓或疲累時，日語習慣用過去式「のどが かわきました／おなかが すきました／疲れました」。",
+    },
+    {
+      id: "l13-q6",
+      category: "不特定代名詞",
+      prompt: "あした（　　　）へ 遊びに 行きませんか。",
+      subprompt: "表達「明天要不要去哪裡（某個地方）玩？」。",
+      audio: "あした どこか へ あそびに いきませんか。",
+      options: ["どこも", "どこか", "なにか", "だれか"],
+      answer: 1,
+      explanation: "「どこか」意為某個地方；「どこも」則搭配否定表示哪裡都不。",
+    },
+  ],
+};
