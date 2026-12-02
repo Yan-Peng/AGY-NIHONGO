@@ -268,6 +268,7 @@ export const layoutStyles = stylex.create({
       [breakpoints.tabletLandscape]: "248px minmax(0, 1fr)",
       [breakpoints.tablet]: "1fr",
     },
+    alignItems: "start",
     minHeight: stylex.firstThatWorks(
       "calc(100dvh - 64px)",
       "calc(100vh - 64px)",
@@ -297,12 +298,16 @@ export const layoutStyles = stylex.create({
     borderRightColor: colors.borderHairline,
     display: "flex",
     flexDirection: "column",
+    alignSelf: "start",
+    overflowX: "hidden",
+    overflowY: "hidden",
     height: {
-      default: stylex.firstThatWorks(
-        "calc(100dvh - 64px)",
-        "calc(100vh - 64px)",
-      ),
-      [breakpoints.tablet]: stylex.firstThatWorks("100dvh", "100vh"),
+      default: "calc(100dvh - 64px)",
+      [breakpoints.tablet]: "100dvh",
+    },
+    maxHeight: {
+      default: "calc(100dvh - 64px)",
+      [breakpoints.tablet]: "100dvh",
     },
     position: {
       default: "sticky",
@@ -312,8 +317,14 @@ export const layoutStyles = stylex.create({
       default: 64,
       [breakpoints.tablet]: 0,
     },
-    left: 0,
-    bottom: 0,
+    left: {
+      default: "auto",
+      [breakpoints.tablet]: 0,
+    },
+    bottom: {
+      default: "auto",
+      [breakpoints.tablet]: 0,
+    },
     width: {
       default: "auto",
       [breakpoints.tablet]: "min(86vw, 340px)",
@@ -426,9 +437,13 @@ export const layoutStyles = stylex.create({
   },
   sidebarNav: {
     flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 0,
     minHeight: 0,
     display: "flex",
     flexDirection: "column",
+    overflowX: "hidden",
+    overflowY: "hidden",
   },
   lessonNavList: {
     listStyle: "none",
@@ -440,9 +455,13 @@ export const layoutStyles = stylex.create({
     paddingLeft: spacing.s2,
     paddingRight: spacing.s2,
     paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom))",
+    overflowX: "hidden",
     overflowY: "auto",
     overscrollBehavior: "contain",
     flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 0,
+    minHeight: 0,
   },
   lessonNavItem: {
     marginBottom: 2,

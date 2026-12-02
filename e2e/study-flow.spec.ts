@@ -147,4 +147,36 @@ test.describe("大家說日語學習網頁核心流程", () => {
     await firstZh.click();
     await expect(firstZh).toHaveClass(/is-revealed/);
   });
+
+  test("桌面版面（1280x720）左側課程選單可捲動並點選第 25 課", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.reload();
+
+    const navList = page.locator("#lesson-nav-list");
+    const scrollMetrics = await navList.evaluate((el) => ({
+      scrollHeight: el.scrollHeight,
+      clientHeight: el.clientHeight,
+      overflowY: window.getComputedStyle(el).overflowY,
+    }));
+
+    expect(["auto", "scroll"]).toContain(scrollMetrics.overflowY);
+    expect(scrollMetrics.scrollHeight).toBeGreaterThan(
+      scrollMetrics.clientHeight,
+    );
+
+    const scrolledTop = await navList.evaluate((el) => {
+      el.scrollTop = el.scrollHeight;
+      return el.scrollTop;
+    });
+    expect(scrolledTop).toBeGreaterThan(0);
+
+    const lesson25Btn = page.getByRole("button", { name: /L25.*假設條件/ });
+    await lesson25Btn.scrollIntoViewIfNeeded();
+    await lesson25Btn.click();
+    await expect(
+      page.getByRole("heading", { level: 1, name: /假設條件/ }),
+    ).toBeVisible();
+  });
 });
