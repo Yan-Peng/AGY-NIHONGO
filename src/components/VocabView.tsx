@@ -586,7 +586,7 @@ export function VocabView({
         </div>
 
         <div
-          {...withClass(stylex.props(sharedStyles.filterGroup), "no-scrollbar")}
+          {...stylex.props(sharedStyles.filterGroup)}
           aria-label="詞性與熟記篩選"
         >
           {posList.map((pos) => (

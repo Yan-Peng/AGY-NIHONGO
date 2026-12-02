@@ -202,7 +202,12 @@ export const sharedStyles = stylex.create({
       default: spacing.s5,
       [breakpoints.mobile]: spacing.s4,
     },
-    flexWrap: "wrap",
+    flexWrap: {
+      default: "wrap",
+      [breakpoints.mobile]: "nowrap",
+    },
+    width: "100%",
+    minWidth: 0,
   },
   segmentedControl: {
     display: {
@@ -268,41 +273,34 @@ export const sharedStyles = stylex.create({
   filterGroup: {
     display: "flex",
     alignItems: "center",
-    gap: spacing.s2,
-    flexWrap: {
-      default: "wrap",
-      [breakpoints.mobile]: "nowrap",
+    gap: {
+      default: spacing.s2,
+      [breakpoints.mobile]: 6,
     },
-    overflowX: {
-      default: "visible",
-      [breakpoints.mobile]: "auto",
+    flexWrap: "wrap",
+    width: {
+      default: "auto",
+      [breakpoints.mobile]: "100%",
     },
-    paddingBottom: {
-      default: 0,
-      [breakpoints.mobile]: 2,
-    },
+    maxWidth: "100%",
+    minWidth: 0,
   },
   filterPill: {
-    paddingTop: {
-      default: 6,
-      [breakpoints.mobile]: 7,
-    },
-    paddingBottom: {
-      default: 6,
-      [breakpoints.mobile]: 7,
-    },
+    paddingTop: 6,
+    paddingBottom: 6,
     paddingLeft: {
       default: 12,
-      [breakpoints.mobile]: 13,
+      [breakpoints.mobile]: 11,
     },
     paddingRight: {
       default: 12,
-      [breakpoints.mobile]: 13,
+      [breakpoints.mobile]: 11,
     },
     minHeight: {
       default: "auto",
       [breakpoints.mobile]: 34,
     },
+    maxWidth: "100%",
     borderRadius: radii.pill,
     borderWidth: 1,
     borderStyle: "solid",
