@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
 import type { LessonContent, SyllabusItem } from "../types/lesson";
-import { SearchIcon } from "./Icons";
+import { CloseIcon, SearchIcon } from "./Icons";
 
 interface SidebarProps {
   syllabus: SyllabusItem[];
   lessons: Record<number, LessonContent>;
   activeLessonId: number;
   onSelectLesson: (lessonId: number) => void;
+  onClose?: () => void;
 }
 
 function padLesson(id: number): string {
@@ -18,6 +19,7 @@ export function Sidebar({
   lessons,
   activeLessonId,
   onSelectLesson,
+  onClose,
 }: SidebarProps) {
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -40,13 +42,26 @@ export function Sidebar({
   }, [syllabus, searchQuery]);
 
   return (
-    <aside className="sidebar" aria-label="初級 I 課程目錄">
+    <aside className="sidebar" id="lesson-sidebar" aria-label="初級 I 課程目錄">
       <div className="sidebar-head">
         <div className="sidebar-heading-row">
-          <span className="sidebar-title">初級 I 課程目錄</span>
-          <span className="sidebar-count" id="ready-lesson-count">
-            {readyTotal} / {syllabus.length} 課已建置
-          </span>
+          <div className="sidebar-heading-meta">
+            <span className="sidebar-title">初級 I 課程目錄</span>
+            <span className="sidebar-count" id="ready-lesson-count">
+              {readyTotal} / {syllabus.length} 課已建置
+            </span>
+          </div>
+          {onClose && (
+            <button
+              type="button"
+              className="sidebar-close-btn"
+              id="sidebar-close-btn"
+              aria-label="關閉課程目錄"
+              onClick={onClose}
+            >
+              <CloseIcon />
+            </button>
+          )}
         </div>
 
         <div className="sidebar-search">
@@ -65,7 +80,7 @@ export function Sidebar({
         </div>
       </div>
 
-      <nav aria-label="第 1 至 25 課選單">
+      <nav className="sidebar-nav" aria-label="第 1 至 25 課選單">
         <ul className="lesson-nav-list" id="lesson-nav-list">
           {filtered.length === 0 ? (
             <li

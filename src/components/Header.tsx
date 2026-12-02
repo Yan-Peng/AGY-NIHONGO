@@ -3,6 +3,8 @@ import { MenuIcon } from "./Icons";
 
 interface HeaderProps {
   prefs: StudyPrefs;
+  activeLessonId: number;
+  sidebarOpen: boolean;
   onTogglePref: (key: keyof StudyPrefs) => void;
   onToggleSidebar: () => void;
   onGoHome: () => void;
@@ -10,6 +12,8 @@ interface HeaderProps {
 
 export function Header({
   prefs,
+  activeLessonId,
+  sidebarOpen,
   onTogglePref,
   onToggleSidebar,
   onGoHome,
@@ -22,7 +26,9 @@ export function Header({
             type="button"
             className="menu-toggle-btn"
             id="menu-toggle-btn"
-            aria-label="開啟課程目錄"
+            aria-label={sidebarOpen ? "關閉課程目錄" : "開啟課程目錄"}
+            aria-expanded={sidebarOpen}
+            aria-controls="lesson-sidebar"
             onClick={onToggleSidebar}
           >
             <MenuIcon />
@@ -47,6 +53,15 @@ export function Header({
               </span>
             </span>
           </a>
+
+          <button
+            type="button"
+            className="mobile-lesson-pill"
+            onClick={onToggleSidebar}
+            aria-label="切換課次"
+          >
+            第 {activeLessonId} 課 ▾
+          </button>
         </div>
 
         <div

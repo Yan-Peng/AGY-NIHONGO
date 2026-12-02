@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Base Styles, Typography, Ruby Furigana & Application Shell
+   Base Styles, Typography, Ruby Furigana & Responsive Application Shell
    ========================================================================== */
 
 *,
@@ -12,17 +12,24 @@ html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
   background-color: var(--bg-page);
   /* Subtle warm paper depth */
   background-image:
     radial-gradient(circle at 12% 8%, hsla(38, 52%, 91%, 0.7), transparent 45%),
-    radial-gradient(circle at 88% 92%, hsla(214, 30%, 92%, 0.45), transparent 50%);
+    radial-gradient(
+      circle at 88% 92%,
+      hsla(214, 30%, 92%, 0.45),
+      transparent 50%
+    );
   color: var(--text-primary);
   font-family: var(--font-sans);
   line-height: 1.65;
@@ -44,9 +51,14 @@ select {
 
 button {
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 700;
@@ -108,15 +120,16 @@ body.hide-romaji .romaji-text {
   position: sticky;
   top: 0;
   z-index: 40;
-  height: var(--topbar-height);
-  background: hsla(40, 44%, 99%, 0.92);
+  min-height: var(--topbar-height);
+  padding-top: env(safe-area-inset-top);
+  background: hsla(40, 44%, 99%, 0.94);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-hairline);
 }
 
 .header-inner {
-  height: 100%;
+  min-height: var(--topbar-height);
   padding: 0 var(--space-5);
   display: flex;
   align-items: center;
@@ -131,20 +144,23 @@ body.hide-romaji .romaji-text {
   min-width: 0;
 }
 
-.menu-toggle-btn {
+.menu-toggle-btn,
+.sidebar-close-btn {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
   color: var(--text-primary);
+  flex-shrink: 0;
   transition: background var(--transition-fast);
 }
 
-.menu-toggle-btn:hover {
+.menu-toggle-btn:hover,
+.sidebar-close-btn:hover {
   background: var(--bg-surface-subtle);
 }
 
@@ -154,6 +170,7 @@ body.hide-romaji .romaji-text {
   gap: var(--space-3);
   text-decoration: none;
   color: inherit;
+  min-width: 0;
 }
 
 .brand-seal {
@@ -168,13 +185,16 @@ body.hide-romaji .romaji-text {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  box-shadow: inset 0 0 0 2px hsla(40, 44%, 99%, 0.25), var(--shadow-xs);
+  box-shadow:
+    inset 0 0 0 2px hsla(40, 44%, 99%, 0.25),
+    var(--shadow-xs);
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
   line-height: 1.2;
+  min-width: 0;
 }
 
 .brand-title {
@@ -183,12 +203,35 @@ body.hide-romaji .romaji-text {
   font-size: 1.05rem;
   color: var(--text-primary);
   letter-spacing: 0.03em;
+  white-space: nowrap;
 }
 
 .brand-subtitle {
   font-size: var(--text-xs);
   color: var(--text-muted);
   letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.mobile-lesson-pill {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid hsla(214, 46%, 30%, 0.22);
+  background: var(--accent-indigo-soft);
+  color: var(--accent-indigo);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background var(--transition-fast);
+}
+
+.mobile-lesson-pill:hover {
+  background: hsla(214, 42%, 88%, 0.9);
 }
 
 .header-controls {
@@ -201,6 +244,7 @@ body.hide-romaji .romaji-text {
 .toggle-chip {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
@@ -209,6 +253,7 @@ body.hide-romaji .romaji-text {
   color: var(--text-secondary);
   font-size: var(--text-xs);
   font-weight: 500;
+  white-space: nowrap;
   transition: all var(--transition-fast);
 }
 
@@ -228,6 +273,7 @@ body.hide-romaji .romaji-text {
   height: 7px;
   border-radius: 50%;
   background: var(--border-strong);
+  flex-shrink: 0;
   transition: background var(--transition-fast);
 }
 
@@ -242,6 +288,7 @@ body.hide-romaji .romaji-text {
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   min-height: calc(100vh - var(--topbar-height));
+  min-height: calc(100dvh - var(--topbar-height));
 }
 
 .sidebar {
@@ -250,6 +297,7 @@ body.hide-romaji .romaji-text {
   display: flex;
   flex-direction: column;
   height: calc(100vh - var(--topbar-height));
+  height: calc(100dvh - var(--topbar-height));
   position: sticky;
   top: var(--topbar-height);
 }
@@ -260,12 +308,23 @@ body.hide-romaji .romaji-text {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  flex-shrink: 0;
 }
 
 .sidebar-heading-row {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.sidebar-heading-meta {
+  display: flex;
   align-items: baseline;
   justify-content: space-between;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
 }
 
 .sidebar-title {
@@ -279,6 +338,7 @@ body.hide-romaji .romaji-text {
 .sidebar-count {
   font-size: var(--text-xs);
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .sidebar-search {
@@ -287,12 +347,14 @@ body.hide-romaji .romaji-text {
 
 .sidebar-search input {
   width: 100%;
-  padding: 8px 12px 8px 34px;
+  padding: 9px 12px 9px 34px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
   background: var(--bg-page);
   font-size: var(--text-sm);
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast);
 }
 
 .sidebar-search input:focus {
@@ -312,11 +374,21 @@ body.hide-romaji .romaji-text {
   pointer-events: none;
 }
 
+.sidebar-nav {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 .lesson-nav-list {
   list-style: none;
   margin: 0;
   padding: var(--space-2);
+  padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   flex: 1;
 }
 
@@ -330,12 +402,14 @@ body.hide-romaji .romaji-text {
   grid-template-columns: 36px minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-2);
-  padding: 9px 10px;
+  padding: 10px 10px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: transparent;
   text-align: left;
-  transition: background var(--transition-fast), border-color var(--transition-fast);
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .lesson-nav-btn:hover {
@@ -402,6 +476,7 @@ body.hide-romaji .romaji-text {
   padding: 2px 6px;
   border-radius: var(--radius-pill);
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .lesson-status-dot.ready {
@@ -421,10 +496,12 @@ body.hide-romaji .romaji-text {
    Main Content Area
    ========================================================================== */
 .main-workspace {
-  padding: var(--space-8) var(--space-8) var(--space-12);
+  padding: var(--space-8) var(--space-8)
+    calc(var(--space-12) + env(safe-area-inset-bottom));
   width: 100%;
   max-width: calc(var(--content-max) + var(--space-8) * 2);
   margin: 0 auto;
+  min-width: 0;
 }
 
 .lesson-hero {
@@ -447,6 +524,7 @@ body.hide-romaji .romaji-text {
 .lesson-kicker {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-2);
   font-size: var(--text-xs);
   font-weight: 700;
@@ -502,12 +580,18 @@ body.hide-romaji .romaji-text {
   border-bottom: 1px solid var(--border-hairline);
   margin-bottom: var(--space-6);
   overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.module-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .module-tab-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
   border: none;
@@ -552,11 +636,91 @@ body.hide-romaji .romaji-text {
   color: var(--accent-indigo);
 }
 
+/* Lesson Prev / Next Bottom Pager */
+.lesson-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-10);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.lesson-pager-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  text-align: left;
+  min-width: 0;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.lesson-pager-btn.is-next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.lesson-pager-btn:hover {
+  border-color: hsla(214, 46%, 30%, 0.35);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.lesson-pager-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--accent-indigo);
+}
+
+.lesson-pager-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lesson-pager-spacer {
+  display: block;
+}
+
 /* ==========================================================================
-   Responsive Breakpoints
+   Responsive Breakpoints — Tablet Landscape, Tablet Portrait & Mobile
    ========================================================================== */
-@media (max-width: 960px) {
+
+/* Tablet Landscape (iPad 1025px – 1180px): Slimmer persistent sidebar */
+@media (max-width: 1180px) and (min-width: 1025px) {
+  :root {
+    --sidebar-width: 248px;
+  }
+
+  .main-workspace {
+    padding: var(--space-6) var(--space-6) var(--space-12);
+  }
+
+  .lesson-hero {
+    padding: var(--space-5) var(--space-6);
+  }
+}
+
+/* Tablet Portrait & Mobile (<= 1024px): Slide-over Drawer Navigation */
+@media (max-width: 1024px) {
   .menu-toggle-btn {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+  }
+
+  .sidebar-close-btn {
     display: inline-flex;
   }
 
@@ -566,14 +730,21 @@ body.hide-romaji .romaji-text {
 
   .sidebar {
     position: fixed;
-    top: var(--topbar-height);
+    top: 0;
     left: 0;
     bottom: 0;
-    width: min(86vw, 310px);
-    z-index: 50;
+    height: 100vh;
+    height: 100dvh;
+    width: min(86vw, 340px);
+    padding-top: env(safe-area-inset-top);
+    z-index: 60;
     transform: translateX(-105%);
     transition: transform var(--transition-med);
     box-shadow: var(--shadow-md);
+  }
+
+  body.sidebar-open {
+    overflow: hidden;
   }
 
   body.sidebar-open .sidebar {
@@ -583,34 +754,150 @@ body.hide-romaji .romaji-text {
   body.sidebar-open .sidebar-backdrop {
     display: block;
     position: fixed;
-    inset: var(--topbar-height) 0 0 0;
-    background: hsla(24, 15%, 10%, 0.35);
-    z-index: 45;
+    inset: 0;
+    background: hsla(24, 15%, 10%, 0.42);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    z-index: 55;
   }
 
   .main-workspace {
-    padding: var(--space-5) var(--space-4) var(--space-10);
+    padding: var(--space-6) var(--space-5)
+      calc(var(--space-10) + env(safe-area-inset-bottom));
   }
 
   .lesson-hero {
-    padding: var(--space-5);
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .lesson-nav-btn {
+    padding: 11px 10px;
   }
 }
 
-@media (max-width: 600px) {
+/* Mobile Phones (<= 680px): Two-row clean Header + Touch-first Spacing */
+@media (max-width: 680px) {
+  .site-header {
+    min-height: auto;
+  }
+
+  .header-inner {
+    min-height: auto;
+    padding: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .header-left {
+    width: 100%;
+    padding: 10px var(--space-3);
+    gap: var(--space-2);
+  }
+
   .brand-subtitle {
     display: none;
   }
 
-  .header-inner {
-    padding: 0 var(--space-3);
+  .brand-seal {
+    width: 32px;
+    height: 32px;
+    font-size: 0.98rem;
+  }
+
+  .brand-title {
+    font-size: 1rem;
+  }
+
+  .mobile-lesson-pill {
+    display: inline-flex;
+  }
+
+  .header-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px var(--space-3);
+    border-top: 1px solid var(--border-hairline);
+    background: hsla(38, 33%, 96%, 0.72);
   }
 
   .toggle-chip {
-    padding: 5px 9px;
+    padding: 7px 6px;
+    min-height: 36px;
+    font-size: 0.76rem;
+    gap: 5px;
+  }
+
+  .main-workspace {
+    padding: var(--space-4) var(--space-3)
+      calc(var(--space-10) + env(safe-area-inset-bottom));
+  }
+
+  .lesson-hero {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-4);
   }
 
   .lesson-heading {
-    font-size: var(--text-xl);
+    font-size: 1.38rem;
+  }
+
+  .lesson-stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+  }
+
+  .stat-value {
+    font-size: 0.8rem;
+  }
+
+  .module-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin-bottom: var(--space-4);
+  }
+
+  .module-tab-btn {
+    padding: 11px 6px;
+    font-size: 0.84rem;
+    gap: 4px;
+  }
+
+  .tab-count {
+    font-size: 0.68rem;
+    padding: 1px 5px;
+  }
+
+  .lesson-pager {
+    grid-template-columns: 1fr;
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+  }
+
+  .lesson-pager-spacer {
+    display: none;
+  }
+
+  .lesson-pager-btn.is-next {
+    text-align: left;
+    align-items: flex-start;
+  }
+}
+
+/* Compact Phones (<= 380px) */
+@media (max-width: 380px) {
+  .lesson-stats-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .module-tab-btn {
+    font-size: 0.78rem;
   }
 }

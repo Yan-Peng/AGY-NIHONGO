@@ -43,8 +43,14 @@ export function App() {
     getQuizScore,
   } = useStudyStore();
 
-  const meta =
-    SYLLABUS.find((item) => item.id === route.lessonId) ?? SYLLABUS[0];
+  const currentIdx = Math.max(
+    0,
+    SYLLABUS.findIndex((item) => item.id === route.lessonId),
+  );
+  const meta = SYLLABUS[currentIdx] ?? SYLLABUS[0];
+  const prevLesson = currentIdx > 0 ? SYLLABUS[currentIdx - 1] : null;
+  const nextLesson =
+    currentIdx < SYLLABUS.length - 1 ? SYLLABUS[currentIdx + 1] : null;
   const lessonData = getLessonContent(meta.id);
 
   // 同步閱讀偏好與行動裝置側邊欄 class 至 body
@@ -58,6 +64,16 @@ export function App() {
     return () => {
       document.body.classList.remove("sidebar-open");
     };
+  }, [sidebarOpen]);
+
+  // 按下 Escape 關閉行動裝置／平板側邊欄
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSidebarOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [sidebarOpen]);
 
   // 同步網頁標題與 URL Hash
@@ -83,12 +99,14 @@ export function App() {
     stopSpeaking();
     setRoute((prev) => ({ ...prev, lessonId }));
     setSidebarOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   const handleJumpToLesson = useCallback((lessonId: number) => {
     stopSpeaking();
     setRoute({ lessonId, activeTab: "vocab" });
     setSidebarOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   const handleSelectTab = useCallback((activeTab: ModuleTab) => {
@@ -108,6 +126,8 @@ export function App() {
     <>
       <Header
         prefs={prefs}
+        activeLessonId={meta.id}
+        sidebarOpen={sidebarOpen}
         onTogglePref={togglePref}
         onToggleSidebar={() => setSidebarOpen((prev) => !prev)}
         onGoHome={() => handleJumpToLesson(1)}
@@ -126,6 +146,7 @@ export function App() {
           lessons={LESSONS}
           activeLessonId={meta.id}
           onSelectLesson={handleSelectLesson}
+          onClose={() => setSidebarOpen(false)}
         />
 
         <main className="main-workspace" id="main-workspace">
@@ -186,6 +207,38 @@ export function App() {
               />
             )}
           </section>
+
+          <nav className="lesson-pager" aria-label="切換上一課或下一課">
+            {prevLesson ? (
+              <button
+                type="button"
+                className="lesson-pager-btn is-prev"
+                id="prev-lesson-btn"
+                onClick={() => handleSelectLesson(prevLesson.id)}
+              >
+                <span className="lesson-pager-label">← 上一課</span>
+                <span className="lesson-pager-title">
+                  第 {prevLesson.id} 課：{prevLesson.title}
+                </span>
+              </button>
+            ) : (
+              <div className="lesson-pager-spacer" />
+            )}
+
+            {nextLesson && (
+              <button
+                type="button"
+                className="lesson-pager-btn is-next"
+                id="next-lesson-btn"
+                onClick={() => handleSelectLesson(nextLesson.id)}
+              >
+                <span className="lesson-pager-label">下一課 →</span>
+                <span className="lesson-pager-title">
+                  第 {nextLesson.id} 課：{nextLesson.title}
+                </span>
+              </button>
+            )}
+          </nav>
         </main>
       </div>
     </>

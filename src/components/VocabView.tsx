@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { TouchEvent } from "react";
 import type {
   LessonContent,
   VocabDisplayMode,
@@ -25,6 +26,7 @@ export function VocabView({
   const [cardIndex, setCardIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
   const [shuffledIds, setShuffledIds] = useState<string[] | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const posList = useMemo(
     () => [
@@ -73,6 +75,31 @@ export function VocabView({
     setShuffledIds(null);
     setCardIndex(0);
     setIsFlipped(false);
+  };
+
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    const touch = e.changedTouches[0];
+    touchStartRef.current = null;
+    if (!start || !touch) return;
+
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(dy)) return;
+
+    if (dx < 0 && safeCardIndex < deck.length - 1) {
+      setCardIndex((prev) => Math.min(deck.length - 1, prev + 1));
+      setIsFlipped(false);
+    } else if (dx > 0 && safeCardIndex > 0) {
+      setCardIndex((prev) => Math.max(0, prev - 1));
+      setIsFlipped(false);
+    }
   };
 
   useEffect(() => {
@@ -235,7 +262,11 @@ export function VocabView({
             />
           </div>
 
-          <div className="flashcard-scene">
+          <div
+            className="flashcard-scene"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
             <div
               className={`flashcard${isFlipped ? " is-flipped" : ""}`}
               id="active-flashcard"
@@ -272,7 +303,7 @@ export function VocabView({
                 </div>
                 <div className="card-face-foot">
                   <span>正面・日語單字</span>
-                  <span>點擊卡片或按空白鍵翻面</span>
+                  <span>點擊翻面</span>
                 </div>
               </div>
 
@@ -318,7 +349,7 @@ export function VocabView({
           <div className="flashcard-controls">
             <button
               type="button"
-              className="btn"
+              className="btn fc-nav-btn"
               id="fc-prev-btn"
               disabled={safeCardIndex === 0}
               onClick={() => {
@@ -331,8 +362,7 @@ export function VocabView({
 
             <button
               type="button"
-              className={`master-btn${isMastered(activeCard.id) ? " is-mastered" : ""}`}
-              style={{ padding: "8px 16px", fontSize: "var(--text-sm)" }}
+              className={`master-btn fc-master-btn${isMastered(activeCard.id) ? " is-mastered" : ""}`}
               onClick={() => onToggleMastered(activeCard.id)}
             >
               {isMastered(activeCard.id) ? "✓ 已熟記此單字" : "標記為已熟記"}
@@ -340,7 +370,7 @@ export function VocabView({
 
             <button
               type="button"
-              className="btn btn-primary"
+              className="btn btn-primary fc-nav-btn"
               id="fc-next-btn"
               disabled={safeCardIndex >= deck.length - 1}
               onClick={() => {
@@ -352,9 +382,12 @@ export function VocabView({
             </button>
           </div>
 
-          <p className="kbd-hint">
+          <p className="kbd-hint kbd-hint-desktop">
             快捷鍵：<kbd>Space</kbd> 翻面 · <kbd>←</kbd> <kbd>→</kbd> 切換 ·{" "}
             <kbd>R</kbd> 朗讀發音
+          </p>
+          <p className="kbd-hint kbd-hint-touch">
+            操作提示：點擊字卡翻面 · 左右滑動切換上下張
           </p>
         </div>
       ) : (

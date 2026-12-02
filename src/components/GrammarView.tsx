@@ -9,6 +9,17 @@ interface GrammarViewProps {
 
 export function GrammarView({ lesson, slowSpeech }: GrammarViewProps) {
   const [hideTranslations, setHideTranslations] = useState(false);
+  const [revealedKeys, setRevealedKeys] = useState<Record<string, boolean>>({});
+
+  const handleToggleBlur = () => {
+    setHideTranslations((prev) => !prev);
+    setRevealedKeys({});
+  };
+
+  const handleToggleReveal = (key: string) => {
+    if (!hideTranslations) return;
+    setRevealedKeys((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   return (
     <div>
@@ -25,7 +36,7 @@ export function GrammarView({ lesson, slowSpeech }: GrammarViewProps) {
           className="toggle-chip"
           id="toggle-zh-blur-btn"
           aria-pressed={hideTranslations}
-          onClick={() => setHideTranslations((prev) => !prev)}
+          onClick={handleToggleBlur}
         >
           <span className="chip-indicator" />
           <span>遮蔽中文譯文（閱讀自測）</span>
@@ -60,27 +71,47 @@ export function GrammarView({ lesson, slowSpeech }: GrammarViewProps) {
             )}
 
             <ul className="example-list">
-              {item.examples.map((ex, exIdx) => (
-                <li className="example-item" key={`${item.id}-ex-${exIdx}`}>
-                  <AudioButton
-                    text={ex.kana}
-                    slow={slowSpeech}
-                    ariaLabel="朗讀例句"
-                    title="朗讀例句"
-                  />
-                  <div>
-                    <div className="example-jp jp">
-                      <RubyText html={ex.ruby} />
+              {item.examples.map((ex, exIdx) => {
+                const exKey = `${item.id}-ex-${exIdx}`;
+                const isRevealed = Boolean(revealedKeys[exKey]);
+                return (
+                  <li className="example-item" key={exKey}>
+                    <AudioButton
+                      text={ex.kana}
+                      slow={slowSpeech}
+                      ariaLabel="朗讀例句"
+                      title="朗讀例句"
+                    />
+                    <div className="example-body">
+                      <div className="example-jp jp">
+                        <RubyText html={ex.ruby} />
+                      </div>
+                      <div className="example-romaji romaji-text">
+                        {ex.romaji}
+                      </div>
+                      <div
+                        className={`example-zh${isRevealed ? " is-revealed" : ""}`}
+                        role={hideTranslations ? "button" : undefined}
+                        tabIndex={hideTranslations ? 0 : undefined}
+                        title={
+                          hideTranslations
+                            ? "點擊或滑鼠移上可查看譯文"
+                            : undefined
+                        }
+                        onClick={() => handleToggleReveal(exKey)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            handleToggleReveal(exKey);
+                          }
+                        }}
+                      >
+                        {ex.zh}
+                      </div>
                     </div>
-                    <div className="example-romaji romaji-text">
-                      {ex.romaji}
-                    </div>
-                    <div className="example-zh" title="滑鼠移上可偷看譯文">
-                      {ex.zh}
-                    </div>
-                  </div>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           </article>
         ))}
