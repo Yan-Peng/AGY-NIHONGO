@@ -107,6 +107,30 @@ test.describe("大家說日語學習網頁核心流程", () => {
     );
     expect(hasHorizontalOverflow).toBe(false);
 
+    // 確認手機版「詞性與熟記篩選」自動換行且不超出視窗或被裁切
+    const filterGroup = page.locator('[aria-label="詞性與熟記篩選"]');
+    const filterLayout = await filterGroup.evaluate((el) => {
+      const containerRect = el.getBoundingClientRect();
+      const buttons = Array.from(el.querySelectorAll("button"));
+      const allInsideViewport = buttons.every((btn) => {
+        const rect = btn.getBoundingClientRect();
+        return rect.left >= 0 && rect.right <= window.innerWidth + 1;
+      });
+      return {
+        buttonCount: buttons.length,
+        overflowsContainer: el.scrollWidth > el.clientWidth + 1,
+        containerRight: containerRect.right,
+        viewportWidth: window.innerWidth,
+        allInsideViewport,
+      };
+    });
+    expect(filterLayout.buttonCount).toBeGreaterThan(2);
+    expect(filterLayout.overflowsContainer).toBe(false);
+    expect(filterLayout.containerRight).toBeLessThanOrEqual(
+      filterLayout.viewportWidth + 1,
+    );
+    expect(filterLayout.allInsideViewport).toBe(true);
+
     // 開啟抽屜並切換至第 2 課
     await page.locator("#menu-toggle-btn").click();
     await expect(page.locator("body")).toHaveClass(/sidebar-open/);

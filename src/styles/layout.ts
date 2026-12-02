@@ -266,7 +266,7 @@ export const layoutStyles = stylex.create({
     gridTemplateColumns: {
       default: "288px minmax(0, 1fr)",
       [breakpoints.tabletLandscape]: "248px minmax(0, 1fr)",
-      [breakpoints.tablet]: "1fr",
+      [breakpoints.tablet]: "minmax(0, 1fr)",
     },
     alignItems: "start",
     minHeight: stylex.firstThatWorks(
