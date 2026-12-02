@@ -26,14 +26,14 @@
 AGY-NIHONGO/
 ├── index.html                   # Vite 入口 HTML（含安全區域與 favicon）
 ├── package.json                 # React + TypeScript + Vite + StyleX 設定與腳本
-├── eslint.config.js             # ESLint 9 Flat Config（TypeScript + React Hooks）
-├── jest.config.cjs              # Jest + React Testing Library 單元測試設定
+├── eslint.config.js             # ESLint 9 Flat Config（TypeScript + React Hooks + simple-import-sort）
+├── jest.config.cjs              # Jest + React Testing Library 單元測試設定（含 @/ 路徑別名映射）
 ├── playwright.config.ts         # Playwright E2E 端對端測試設定
 ├── tsconfig.json                # TypeScript 專案參考設定
-├── tsconfig.app.json            # 應用程式嚴格型別編譯設定
+├── tsconfig.app.json            # 應用程式嚴格型別編譯設定（含 @/* → src/* 路徑別名）
 ├── tsconfig.node.json           # Vite / Playwright 設定檔編譯設定
 ├── tsconfig.test.json           # Jest（ts-jest）專用 TypeScript 編譯設定
-├── vite.config.ts               # Vite + @stylexjs/unplugin 建置設定
+├── vite.config.ts               # Vite + @stylexjs/unplugin 建置設定（含 @/ 路徑別名）
 ├── e2e/
 │   └── study-flow.spec.ts       # Playwright 桌面／手機／平板端對端測試
 └── src/
@@ -114,9 +114,9 @@ npm run build
 
 1. 複製 `src/data/lesson-template.ts` 為 `src/data/lesson-04.ts`（依課次命名）。
 2. 匯出符合 `LessonContent` 型別的 `lesson04` 物件（含 `vocab`、`grammar`、`quiz`）。
-3. 在 `src/data/index.ts` 中匯入並註冊至 `LESSONS`：
+3. 在 `src/data/index.ts` 中匯入並註冊至 `LESSONS`（統一使用 `@/` → `src/` 路徑別名，可執行 `npm run lint:fix` 自動依 `simple-import-sort` 排序）：
    ```ts
-   import { lesson04 } from "./lesson-04";
+   import { lesson04 } from "@/data/lesson-04";
 
    export const LESSONS: Record<number, LessonContent> = {
      1: lesson01,

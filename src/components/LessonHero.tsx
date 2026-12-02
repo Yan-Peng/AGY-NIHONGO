@@ -1,10 +1,11 @@
 import * as stylex from "@stylexjs/stylex";
+
+import { layoutStyles } from "@/styles/layout";
 import type {
   LessonContent,
   QuizScoreRecord,
   SyllabusItem,
-} from "../types/lesson";
-import { layoutStyles } from "../styles/layout";
+} from "@/types/lesson";
 
 interface LessonHeroProps {
   meta: SyllabusItem;

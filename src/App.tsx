@@ -1,18 +1,19 @@
-import { useCallback, useEffect, useState } from "react";
 import * as stylex from "@stylexjs/stylex";
-import { Header } from "./components/Header";
-import { LessonHero } from "./components/LessonHero";
-import { Sidebar } from "./components/Sidebar";
-import { VocabView } from "./components/VocabView";
-import { GrammarView } from "./components/GrammarView";
-import { QuizView } from "./components/QuizView";
-import { UpcomingLesson } from "./components/UpcomingLesson";
-import { LESSONS, SYLLABUS, getLessonContent } from "./data";
-import { useStudyStore } from "./hooks/useStudyStore";
-import { layoutStyles } from "./styles/layout";
-import { withClass } from "./styles/cx";
-import type { ModuleTab } from "./types/lesson";
-import { stopSpeaking } from "./utils/speech";
+import { useCallback, useEffect, useState } from "react";
+
+import { GrammarView } from "@/components/GrammarView";
+import { Header } from "@/components/Header";
+import { LessonHero } from "@/components/LessonHero";
+import { QuizView } from "@/components/QuizView";
+import { Sidebar } from "@/components/Sidebar";
+import { UpcomingLesson } from "@/components/UpcomingLesson";
+import { VocabView } from "@/components/VocabView";
+import { getLessonContent, LESSONS, SYLLABUS } from "@/data";
+import { useStudyStore } from "@/hooks/useStudyStore";
+import { withClass } from "@/styles/cx";
+import { layoutStyles } from "@/styles/layout";
+import type { ModuleTab } from "@/types/lesson";
+import { stopSpeaking } from "@/utils/speech";
 
 interface RouteState {
   lessonId: number;

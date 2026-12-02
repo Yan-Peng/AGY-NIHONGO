@@ -1,4 +1,4 @@
-import { withClass } from "./cx";
+import { withClass } from "@/styles/cx";
 
 describe("withClass helper", () => {
   it("merges semantic hook classes with StyleX className", () => {

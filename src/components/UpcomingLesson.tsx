@@ -1,5 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
-import type { SyllabusItem } from "../types/lesson";
+
+import { withClass } from "@/styles/cx";
+import { sharedStyles } from "@/styles/shared";
 import {
   breakpoints,
   colors,
@@ -8,9 +10,8 @@ import {
   radii,
   shadows,
   spacing,
-} from "../styles/tokens.stylex";
-import { sharedStyles } from "../styles/shared";
-import { withClass } from "../styles/cx";
+} from "@/styles/tokens.stylex";
+import type { SyllabusItem } from "@/types/lesson";
 
 const upcomingStyles = stylex.create({
   card: {

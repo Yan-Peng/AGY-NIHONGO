@@ -1,12 +1,16 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { TouchEvent } from "react";
 import * as stylex from "@stylexjs/stylex";
-import type {
-  LessonContent,
-  VocabDisplayMode,
-  VocabItem,
-} from "../types/lesson";
-import { speakJapanese, stripRubyMarkup } from "../utils/speech";
+import {
+  type TouchEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+
+import { AudioButton, RubyText } from "@/components/Icons";
+import { withClass } from "@/styles/cx";
+import { sharedStyles } from "@/styles/shared";
 import {
   breakpoints,
   colors,
@@ -15,10 +19,13 @@ import {
   radii,
   shadows,
   spacing,
-} from "../styles/tokens.stylex";
-import { sharedStyles } from "../styles/shared";
-import { withClass } from "../styles/cx";
-import { AudioButton, RubyText } from "./Icons";
+} from "@/styles/tokens.stylex";
+import type {
+  LessonContent,
+  VocabDisplayMode,
+  VocabItem,
+} from "@/types/lesson";
+import { speakJapanese, stripRubyMarkup } from "@/utils/speech";
 
 const vocabStyles = stylex.create({
   emptyCard: {

@@ -1,7 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { GrammarView } from "./GrammarView";
-import { lesson01 } from "../data/lesson-01";
+
+import { GrammarView } from "@/components/GrammarView";
+import { lesson01 } from "@/data/lesson-01";
 
 describe("GrammarView component", () => {
   it("toggles translation blur and supports tap-to-reveal on individual examples", async () => {

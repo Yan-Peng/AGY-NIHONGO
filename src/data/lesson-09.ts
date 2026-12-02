@@ -1,4 +1,4 @@
-import type { LessonContent } from "../types/lesson";
+import type { LessonContent } from "@/types/lesson";
 
 export const lesson09: LessonContent = {
   id: 9,

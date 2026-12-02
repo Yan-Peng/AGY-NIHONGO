@@ -1,4 +1,4 @@
-import type { SyllabusItem } from "../types/lesson";
+import type { SyllabusItem } from "@/types/lesson";
 
 /**
  * 《大家的日本語》初級 I（第 1–25 課）課程總覽架構

@@ -1,4 +1,4 @@
-import { getLessonContent, LESSONS, SYLLABUS } from "./index";
+import { getLessonContent, LESSONS, SYLLABUS } from "@/data";
 
 describe("curriculum syllabus and lesson data integrity", () => {
   it("contains all 25 lessons of Minna no Nihongo I with unique sequential IDs", () => {

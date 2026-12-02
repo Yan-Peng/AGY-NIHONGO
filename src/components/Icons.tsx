@@ -1,8 +1,9 @@
-import { useState } from "react";
 import * as stylex from "@stylexjs/stylex";
-import { speakJapanese } from "../utils/speech";
-import { sharedStyles } from "../styles/shared";
-import { withClass } from "../styles/cx";
+import { useState } from "react";
+
+import { withClass } from "@/styles/cx";
+import { sharedStyles } from "@/styles/shared";
+import { speakJapanese } from "@/utils/speech";
 
 const iconStyles = stylex.create({
   speakerSvg: {

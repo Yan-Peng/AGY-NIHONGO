@@ -1,7 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { VocabView } from "./VocabView";
-import { lesson01 } from "../data/lesson-01";
+
+import { VocabView } from "@/components/VocabView";
+import { lesson01 } from "@/data/lesson-01";
 
 describe("VocabView component", () => {
   it("renders vocabulary list and filters by part of speech", async () => {

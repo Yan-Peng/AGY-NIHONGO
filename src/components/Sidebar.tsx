@@ -1,9 +1,10 @@
-import { useMemo, useState } from "react";
 import * as stylex from "@stylexjs/stylex";
-import type { LessonContent, SyllabusItem } from "../types/lesson";
-import { layoutStyles } from "../styles/layout";
-import { withClass } from "../styles/cx";
-import { CloseIcon, SearchIcon } from "./Icons";
+import { useMemo, useState } from "react";
+
+import { CloseIcon, SearchIcon } from "@/components/Icons";
+import { withClass } from "@/styles/cx";
+import { layoutStyles } from "@/styles/layout";
+import type { LessonContent, SyllabusItem } from "@/types/lesson";
 
 interface SidebarProps {
   syllabus: SyllabusItem[];

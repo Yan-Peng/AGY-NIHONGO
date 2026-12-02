@@ -16,6 +16,7 @@ module.exports = {
   moduleNameMapper: {
     "^@stylexjs/stylex$": "<rootDir>/src/test/stylexMock.cjs",
     "\\.(css|less|scss|sass)$": "<rootDir>/src/test/styleMock.cjs",
+    "^@/(.*)$": "<rootDir>/src/$1",
   },
   collectCoverageFrom: [
     "src/**/*.{ts,tsx}",

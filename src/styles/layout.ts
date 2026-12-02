@@ -1,4 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
+
 import {
   breakpoints,
   colors,
@@ -7,7 +8,7 @@ import {
   radii,
   shadows,
   spacing,
-} from "./tokens.stylex";
+} from "@/styles/tokens.stylex";
 
 export const layoutStyles = stylex.create({
   /* Top Header */

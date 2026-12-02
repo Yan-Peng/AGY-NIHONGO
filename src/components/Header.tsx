@@ -1,8 +1,9 @@
 import * as stylex from "@stylexjs/stylex";
-import type { StudyPrefs } from "../types/lesson";
-import { layoutStyles } from "../styles/layout";
-import { sharedStyles } from "../styles/shared";
-import { MenuIcon } from "./Icons";
+
+import { MenuIcon } from "@/components/Icons";
+import { layoutStyles } from "@/styles/layout";
+import { sharedStyles } from "@/styles/shared";
+import type { StudyPrefs } from "@/types/lesson";
 
 interface HeaderProps {
   prefs: StudyPrefs;

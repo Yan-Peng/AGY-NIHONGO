@@ -1,6 +1,9 @@
-import { useState } from "react";
 import * as stylex from "@stylexjs/stylex";
-import type { LessonContent, QuizQuestion } from "../types/lesson";
+import { useState } from "react";
+
+import { AudioButton } from "@/components/Icons";
+import { withClass } from "@/styles/cx";
+import { sharedStyles } from "@/styles/shared";
 import {
   breakpoints,
   colors,
@@ -9,10 +12,8 @@ import {
   radii,
   shadows,
   spacing,
-} from "../styles/tokens.stylex";
-import { sharedStyles } from "../styles/shared";
-import { withClass } from "../styles/cx";
-import { AudioButton } from "./Icons";
+} from "@/styles/tokens.stylex";
+import type { LessonContent, QuizQuestion } from "@/types/lesson";
 
 const quizStyles = stylex.create({
   container: {
