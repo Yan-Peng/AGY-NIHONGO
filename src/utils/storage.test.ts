@@ -1,4 +1,8 @@
-import { DEFAULT_STUDY_STATE, loadStudyState, saveStudyState } from "./storage";
+import {
+  DEFAULT_STUDY_STATE,
+  loadStudyState,
+  saveStudyState,
+} from "@/utils/storage";
 
 describe("storage utilities", () => {
   beforeEach(() => {

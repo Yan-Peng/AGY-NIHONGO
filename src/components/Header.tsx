@@ -1,8 +1,14 @@
-import type { StudyPrefs } from "../types/lesson";
-import { MenuIcon } from "./Icons";
+import * as stylex from "@stylexjs/stylex";
+
+import { MenuIcon } from "@/components/Icons";
+import { layoutStyles } from "@/styles/layout";
+import { sharedStyles } from "@/styles/shared";
+import type { StudyPrefs } from "@/types/lesson";
 
 interface HeaderProps {
   prefs: StudyPrefs;
+  activeLessonId: number;
+  sidebarOpen: boolean;
   onTogglePref: (key: keyof StudyPrefs) => void;
   onToggleSidebar: () => void;
   onGoHome: () => void;
@@ -10,19 +16,23 @@ interface HeaderProps {
 
 export function Header({
   prefs,
+  activeLessonId,
+  sidebarOpen,
   onTogglePref,
   onToggleSidebar,
   onGoHome,
 }: HeaderProps) {
   return (
-    <header className="site-header">
-      <div className="header-inner">
-        <div className="header-left">
+    <header {...stylex.props(layoutStyles.siteHeader)}>
+      <div {...stylex.props(layoutStyles.headerInner)}>
+        <div {...stylex.props(layoutStyles.headerLeft)}>
           <button
             type="button"
-            className="menu-toggle-btn"
+            {...stylex.props(layoutStyles.iconSquareBtn)}
             id="menu-toggle-btn"
-            aria-label="開啟課程目錄"
+            aria-label={sidebarOpen ? "關閉課程目錄" : "開啟課程目錄"}
+            aria-expanded={sidebarOpen}
+            aria-controls="lesson-sidebar"
             onClick={onToggleSidebar}
           >
             <MenuIcon />
@@ -30,63 +40,96 @@ export function Header({
 
           <a
             href="#lesson-1/vocab"
-            className="brand-link"
+            {...stylex.props(layoutStyles.brandLink)}
             id="brand-home-link"
             onClick={(e) => {
               e.preventDefault();
               onGoHome();
             }}
           >
-            <span className="brand-seal" aria-hidden="true">
+            <span {...stylex.props(layoutStyles.brandSeal)} aria-hidden="true">
               語
             </span>
-            <span className="brand-text">
-              <span className="brand-title">大家說日語</span>
-              <span className="brand-subtitle">
+            <span {...stylex.props(layoutStyles.brandText)}>
+              <span {...stylex.props(layoutStyles.brandTitle)}>大家說日語</span>
+              <span {...stylex.props(layoutStyles.brandSubtitle)}>
                 大家的日本語 初級 I · 第 1–25 課
               </span>
             </span>
           </a>
+
+          <button
+            type="button"
+            {...stylex.props(layoutStyles.mobileLessonPill)}
+            onClick={onToggleSidebar}
+            aria-label="切換課次"
+          >
+            第 {activeLessonId} 課 ▾
+          </button>
         </div>
 
         <div
-          className="header-controls"
+          {...stylex.props(layoutStyles.headerControls)}
           role="group"
           aria-label="閱讀與發音偏好設定"
         >
           <button
             type="button"
-            className="toggle-chip"
+            {...stylex.props(
+              sharedStyles.toggleChip,
+              prefs.showFurigana && sharedStyles.toggleChipActive,
+            )}
             id="toggle-furigana-btn"
             aria-pressed={prefs.showFurigana}
             title="切換漢字上方的平假名標註"
             onClick={() => onTogglePref("showFurigana")}
           >
-            <span className="chip-indicator" />
+            <span
+              {...stylex.props(
+                sharedStyles.chipIndicator,
+                prefs.showFurigana && sharedStyles.chipIndicatorActive,
+              )}
+            />
             <span>振假名</span>
           </button>
 
           <button
             type="button"
-            className="toggle-chip"
+            {...stylex.props(
+              sharedStyles.toggleChip,
+              prefs.showRomaji && sharedStyles.toggleChipActive,
+            )}
             id="toggle-romaji-btn"
             aria-pressed={prefs.showRomaji}
             title="切換羅馬拼音輔助"
             onClick={() => onTogglePref("showRomaji")}
           >
-            <span className="chip-indicator" />
+            <span
+              {...stylex.props(
+                sharedStyles.chipIndicator,
+                prefs.showRomaji && sharedStyles.chipIndicatorActive,
+              )}
+            />
             <span>羅馬拼音</span>
           </button>
 
           <button
             type="button"
-            className="toggle-chip"
+            {...stylex.props(
+              sharedStyles.toggleChip,
+              prefs.slowSpeech && sharedStyles.toggleChipActive,
+            )}
             id="toggle-slow-speech-btn"
             aria-pressed={prefs.slowSpeech}
             title="以較慢語速朗讀日語單字與例句"
             onClick={() => onTogglePref("slowSpeech")}
           >
-            <span className="chip-indicator" />
+            <span
+              {...stylex.props(
+                sharedStyles.chipIndicator,
+                prefs.slowSpeech && sharedStyles.chipIndicatorActive,
+              )}
+            />
             <span>慢速發音</span>
           </button>
         </div>

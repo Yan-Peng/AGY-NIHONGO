@@ -95,4 +95,88 @@ test.describe("大家說日語學習網頁核心流程", () => {
     ).toBeVisible();
     await expect(page.locator(".grammar-card")).toHaveCount(4);
   });
+
+  test("手機版面（390x844）無水平溢位並支援抽屜目錄與上下課切換", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+
+    const hasHorizontalOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(hasHorizontalOverflow).toBe(false);
+
+    // 開啟抽屜並切換至第 2 課
+    await page.locator("#menu-toggle-btn").click();
+    await expect(page.locator("body")).toHaveClass(/sidebar-open/);
+    await page.getByRole("button", { name: /L02.*這是什麼/ }).click();
+    await expect(page.locator("body")).not.toHaveClass(/sidebar-open/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: /這是什麼/ }),
+    ).toBeVisible();
+
+    // 透過頁尾「下一課」直接進到第 3 課
+    await page.locator("#next-lesson-btn").click();
+    await expect(
+      page.getByRole("heading", { level: 1, name: /這裡是哪裡/ }),
+    ).toBeVisible();
+  });
+
+  test("平板直向版面（768x1024）可正常開關抽屜並點擊檢視遮蔽譯文", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.reload();
+
+    const hasHorizontalOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(hasHorizontalOverflow).toBe(false);
+
+    // 開啟再以關閉鈕關閉側邊欄
+    await page.locator("#menu-toggle-btn").click();
+    await expect(page.locator("body")).toHaveClass(/sidebar-open/);
+    await page.locator("#sidebar-close-btn").click();
+    await expect(page.locator("body")).not.toHaveClass(/sidebar-open/);
+
+    // 觸控友善：點擊被遮蔽的中文譯文個別展開
+    await page.locator("#tab-grammar").click();
+    await page.locator("#toggle-zh-blur-btn").click();
+    const firstZh = page.locator(".example-zh").first();
+    await firstZh.click();
+    await expect(firstZh).toHaveClass(/is-revealed/);
+  });
+
+  test("桌面版面（1280x720）左側課程選單可捲動並點選第 25 課", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.reload();
+
+    const navList = page.locator("#lesson-nav-list");
+    const scrollMetrics = await navList.evaluate((el) => ({
+      scrollHeight: el.scrollHeight,
+      clientHeight: el.clientHeight,
+      overflowY: window.getComputedStyle(el).overflowY,
+    }));
+
+    expect(["auto", "scroll"]).toContain(scrollMetrics.overflowY);
+    expect(scrollMetrics.scrollHeight).toBeGreaterThan(
+      scrollMetrics.clientHeight,
+    );
+
+    const scrolledTop = await navList.evaluate((el) => {
+      el.scrollTop = el.scrollHeight;
+      return el.scrollTop;
+    });
+    expect(scrolledTop).toBeGreaterThan(0);
+
+    const lesson25Btn = page.getByRole("button", { name: /L25.*假設條件/ });
+    await lesson25Btn.scrollIntoViewIfNeeded();
+    await lesson25Btn.click();
+    await expect(
+      page.getByRole("heading", { level: 1, name: /假設條件/ }),
+    ).toBeVisible();
+  });
 });

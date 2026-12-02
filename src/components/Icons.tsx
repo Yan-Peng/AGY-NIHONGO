@@ -1,9 +1,25 @@
+import * as stylex from "@stylexjs/stylex";
 import { useState } from "react";
-import { speakJapanese } from "../utils/speech";
+
+import { withClass } from "@/styles/cx";
+import { sharedStyles } from "@/styles/shared";
+import { speakJapanese } from "@/utils/speech";
+
+const iconStyles = stylex.create({
+  speakerSvg: {
+    width: 16,
+    height: 16,
+  },
+  searchSvg: {
+    width: 15,
+    height: 15,
+  },
+});
 
 export function SpeakerIcon() {
   return (
     <svg
+      {...stylex.props(iconStyles.speakerSvg)}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -22,6 +38,7 @@ export function SpeakerIcon() {
 export function SearchIcon() {
   return (
     <svg
+      {...stylex.props(iconStyles.searchSvg)}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -51,6 +68,25 @@ export function MenuIcon() {
       <line x1={3} y1={6} x2={21} y2={6} />
       <line x1={3} y1={12} x2={21} y2={12} />
       <line x1={3} y1={18} x2={21} y2={18} />
+    </svg>
+  );
+}
+
+export function CloseIcon() {
+  return (
+    <svg
+      width={18}
+      height={18}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <line x1={18} y1={6} x2={6} y2={18} />
+      <line x1={6} y1={6} x2={18} y2={18} />
     </svg>
   );
 }
@@ -85,7 +121,14 @@ export function AudioButton({
   return (
     <button
       type="button"
-      className={`audio-btn${speaking ? " is-speaking" : ""}`}
+      {...withClass(
+        stylex.props(
+          sharedStyles.audioBtn,
+          speaking && sharedStyles.audioBtnSpeaking,
+        ),
+        "audio-btn",
+        speaking && "is-speaking",
+      )}
       aria-label={ariaLabel}
       title={title}
       onClick={(e) => {

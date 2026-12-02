@@ -1,4 +1,4 @@
-import { speakJapanese, stopSpeaking, stripRubyMarkup } from "./speech";
+import { speakJapanese, stopSpeaking, stripRubyMarkup } from "@/utils/speech";
 
 describe("speech utilities", () => {
   beforeEach(() => {

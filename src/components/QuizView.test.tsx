@@ -1,7 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { QuizView } from "./QuizView";
-import type { LessonContent } from "../types/lesson";
+
+import { QuizView } from "@/components/QuizView";
+import type { LessonContent } from "@/types/lesson";
 
 const sampleLesson: LessonContent = {
   id: 1,

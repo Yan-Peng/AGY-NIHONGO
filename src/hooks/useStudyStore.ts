@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
+
 import type {
   LessonContent,
   PersistedStudyState,
   QuizScoreRecord,
   StudyPrefs,
-} from "../types/lesson";
-import { loadStudyState, saveStudyState } from "../utils/storage";
+} from "@/types/lesson";
+import { loadStudyState, saveStudyState } from "@/utils/storage";
 
 export function useStudyStore() {
   const [state, setState] = useState<PersistedStudyState>(() =>

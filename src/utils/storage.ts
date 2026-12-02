@@ -1,4 +1,4 @@
-import type { PersistedStudyState } from "../types/lesson";
+import type { PersistedStudyState } from "@/types/lesson";
 
 const STORAGE_KEY = "minna_nihongo_study_v1";
 
