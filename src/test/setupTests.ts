@@ -6,6 +6,7 @@ class MockSpeechSynthesisUtterance {
   lang = "";
   rate = 1;
   pitch = 1;
+  volume = 1;
   voice: SpeechSynthesisVoice | null = null;
   onstart: ((ev: SpeechSynthesisEvent) => void) | null = null;
   onend: ((ev: SpeechSynthesisEvent) => void) | null = null;
@@ -27,7 +28,11 @@ if (typeof window !== "undefined") {
     value: {
       speak: jest.fn(),
       cancel: jest.fn(),
+      resume: jest.fn(),
       getVoices: jest.fn(() => []),
+      speaking: false,
+      pending: false,
+      paused: false,
       onvoiceschanged: null,
     },
   });
