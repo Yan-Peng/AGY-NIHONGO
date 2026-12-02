@@ -1,9 +1,24 @@
 import { useState } from "react";
+import * as stylex from "@stylexjs/stylex";
 import { speakJapanese } from "../utils/speech";
+import { sharedStyles } from "../styles/shared";
+import { withClass } from "../styles/cx";
+
+const iconStyles = stylex.create({
+  speakerSvg: {
+    width: 16,
+    height: 16,
+  },
+  searchSvg: {
+    width: 15,
+    height: 15,
+  },
+});
 
 export function SpeakerIcon() {
   return (
     <svg
+      {...stylex.props(iconStyles.speakerSvg)}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -22,6 +37,7 @@ export function SpeakerIcon() {
 export function SearchIcon() {
   return (
     <svg
+      {...stylex.props(iconStyles.searchSvg)}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -104,7 +120,14 @@ export function AudioButton({
   return (
     <button
       type="button"
-      className={`audio-btn${speaking ? " is-speaking" : ""}`}
+      {...withClass(
+        stylex.props(
+          sharedStyles.audioBtn,
+          speaking && sharedStyles.audioBtnSpeaking,
+        ),
+        "audio-btn",
+        speaking && "is-speaking",
+      )}
       aria-label={ariaLabel}
       title={title}
       onClick={(e) => {

@@ -14,6 +14,7 @@ module.exports = {
     ],
   },
   moduleNameMapper: {
+    "^@stylexjs/stylex$": "<rootDir>/src/test/stylexMock.cjs",
     "\\.(css|less|scss|sass)$": "<rootDir>/src/test/styleMock.cjs",
   },
   collectCoverageFrom: [
@@ -21,6 +22,7 @@ module.exports = {
     "!src/main.tsx",
     "!src/vite-env.d.ts",
     "!src/data/lesson-template.ts",
+    "!src/styles/**/*.stylex.ts",
     "!src/test/**",
     "!src/**/*.test.{ts,tsx}",
   ],

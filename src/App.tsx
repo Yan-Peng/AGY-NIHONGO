@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import * as stylex from "@stylexjs/stylex";
 import { Header } from "./components/Header";
 import { LessonHero } from "./components/LessonHero";
 import { Sidebar } from "./components/Sidebar";
@@ -8,6 +9,8 @@ import { QuizView } from "./components/QuizView";
 import { UpcomingLesson } from "./components/UpcomingLesson";
 import { LESSONS, SYLLABUS, getLessonContent } from "./data";
 import { useStudyStore } from "./hooks/useStudyStore";
+import { layoutStyles } from "./styles/layout";
+import { withClass } from "./styles/cx";
 import type { ModuleTab } from "./types/lesson";
 import { stopSpeaking } from "./utils/speech";
 
@@ -134,22 +137,26 @@ export function App() {
       />
 
       <div
-        className="sidebar-backdrop"
+        {...stylex.props(
+          layoutStyles.sidebarBackdrop,
+          sidebarOpen && layoutStyles.sidebarBackdropOpen,
+        )}
         id="sidebar-backdrop"
         aria-hidden="true"
         onClick={() => setSidebarOpen(false)}
       />
 
-      <div className="app-shell">
+      <div {...stylex.props(layoutStyles.appShell)}>
         <Sidebar
           syllabus={SYLLABUS}
           lessons={LESSONS}
           activeLessonId={meta.id}
+          isOpen={sidebarOpen}
           onSelectLesson={handleSelectLesson}
           onClose={() => setSidebarOpen(false)}
         />
 
-        <main className="main-workspace" id="main-workspace">
+        <main {...stylex.props(layoutStyles.mainWorkspace)} id="main-workspace">
           <LessonHero
             meta={meta}
             lesson={lessonData}
@@ -159,25 +166,41 @@ export function App() {
 
           {lessonData && (
             <div
-              className="module-tabs"
+              {...withClass(
+                stylex.props(layoutStyles.moduleTabs),
+                "no-scrollbar",
+              )}
               id="module-tabs"
               role="tablist"
               aria-label="課程學習模組"
             >
-              {tabs.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  id={`tab-${tab.id}`}
-                  className="module-tab-btn"
-                  aria-selected={route.activeTab === tab.id}
-                  onClick={() => handleSelectTab(tab.id)}
-                >
-                  <span>{tab.label}</span>
-                  <span className="tab-count">{tab.count}</span>
-                </button>
-              ))}
+              {tabs.map((tab) => {
+                const isSelected = route.activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    id={`tab-${tab.id}`}
+                    {...stylex.props(
+                      layoutStyles.moduleTabBtn,
+                      isSelected && layoutStyles.moduleTabBtnActive,
+                    )}
+                    aria-selected={isSelected}
+                    onClick={() => handleSelectTab(tab.id)}
+                  >
+                    <span>{tab.label}</span>
+                    <span
+                      {...stylex.props(
+                        layoutStyles.tabCount,
+                        isSelected && layoutStyles.tabCountActive,
+                      )}
+                    >
+                      {tab.count}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           )}
 
@@ -208,32 +231,42 @@ export function App() {
             )}
           </section>
 
-          <nav className="lesson-pager" aria-label="切換上一課或下一課">
+          <nav
+            {...stylex.props(layoutStyles.lessonPager)}
+            aria-label="切換上一課或下一課"
+          >
             {prevLesson ? (
               <button
                 type="button"
-                className="lesson-pager-btn is-prev"
+                {...stylex.props(layoutStyles.lessonPagerBtn)}
                 id="prev-lesson-btn"
                 onClick={() => handleSelectLesson(prevLesson.id)}
               >
-                <span className="lesson-pager-label">← 上一課</span>
-                <span className="lesson-pager-title">
+                <span {...stylex.props(layoutStyles.lessonPagerLabel)}>
+                  ← 上一課
+                </span>
+                <span {...stylex.props(layoutStyles.lessonPagerTitle)}>
                   第 {prevLesson.id} 課：{prevLesson.title}
                 </span>
               </button>
             ) : (
-              <div className="lesson-pager-spacer" />
+              <div {...stylex.props(layoutStyles.lessonPagerSpacer)} />
             )}
 
             {nextLesson && (
               <button
                 type="button"
-                className="lesson-pager-btn is-next"
+                {...stylex.props(
+                  layoutStyles.lessonPagerBtn,
+                  layoutStyles.lessonPagerBtnNext,
+                )}
                 id="next-lesson-btn"
                 onClick={() => handleSelectLesson(nextLesson.id)}
               >
-                <span className="lesson-pager-label">下一課 →</span>
-                <span className="lesson-pager-title">
+                <span {...stylex.props(layoutStyles.lessonPagerLabel)}>
+                  下一課 →
+                </span>
+                <span {...stylex.props(layoutStyles.lessonPagerTitle)}>
                   第 {nextLesson.id} 課：{nextLesson.title}
                 </span>
               </button>
