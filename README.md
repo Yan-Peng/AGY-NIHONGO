@@ -26,7 +26,9 @@
 AGY-NIHONGO/
 ├── index.html                   # Vite 入口 HTML（含安全區域與 favicon）
 ├── package.json                 # React + TypeScript + Vite + StyleX 設定與腳本
-├── eslint.config.js             # ESLint 9 Flat Config（TypeScript + React Hooks + simple-import-sort）
+├── eslint.config.js             # ESLint 9 Flat Config（TypeScript + React Hooks + simple-import-sort + Prettier）
+├── .prettierrc                  # Prettier 程式碼格式化規則
+├── .prettierignore              # Prettier 忽略目錄清單
 ├── jest.config.cjs              # Jest + React Testing Library 單元測試設定（含 @/ 路徑別名映射）
 ├── playwright.config.ts         # Playwright E2E 端對端測試設定
 ├── tsconfig.json                # TypeScript 專案參考設定
@@ -82,22 +84,25 @@ npm install
 # 2. 啟動 Vite 開發伺服器
 npm run dev
 
-# 3. 執行 ESLint 程式碼品質檢查（自動修復可用 npm run lint:fix）
+# 3. 執行 ESLint 程式碼品質與 Prettier 格式檢查（自動修復可用 npm run lint:fix）
 npm run lint
 
-# 4. 執行 TypeScript 型別檢查
+# 4. 單獨執行 Prettier 排版（僅檢查可用 npm run format:check）
+npm run format
+
+# 5. 執行 TypeScript 型別檢查
 npm run typecheck
 
-# 5. 執行 Jest 單元測試（監聽模式：npm run test:watch；覆蓋率：npm run test:coverage）
+# 6. 執行 Jest 單元測試（監聽模式：npm run test:watch；覆蓋率：npm run test:coverage）
 npm test
 
-# 6. 首次執行 Playwright E2E 測試前，先安裝瀏覽器執行檔
+# 7. 首次執行 Playwright E2E 測試前，先安裝瀏覽器執行檔
 npx playwright install chromium
 
-# 7. 執行 Playwright 端對端測試（互動 UI 模式：npm run test:e2e:ui）
+# 8. 執行 Playwright 端對端測試（互動 UI 模式：npm run test:e2e:ui）
 npm run test:e2e
 
-# 8. 建置正式版（輸出至 dist/）
+# 9. 建置正式版（輸出至 dist/）
 npm run build
 ```
 
