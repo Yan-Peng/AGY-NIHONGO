@@ -36,6 +36,9 @@ AGY-NIHONGO/
 ├── tsconfig.node.json           # Vite / Playwright 設定檔編譯設定
 ├── tsconfig.test.json           # Jest（ts-jest）專用 TypeScript 編譯設定
 ├── vite.config.ts               # Vite + @stylexjs/unplugin 建置設定（含 @/ 路徑別名）
+├── Dockerfile                   # 多階段 CI/CD 建置檔（deps / test / builder / Nginx runtime）
+├── .dockerignore                # Docker 建置上下文忽略清單
+├── nginx.conf                   # 非 root Nginx 靜態 SPA 託管與健康檢查設定
 ├── e2e/
 │   └── study-flow.spec.ts       # Playwright 桌面／手機／平板端對端測試
 └── src/
@@ -104,6 +107,24 @@ npm run test:e2e
 
 # 9. 建置正式版（輸出至 dist/）
 npm run build
+```
+
+## Docker 與 CI/CD 建置
+
+專案提供多階段 [Dockerfile](Dockerfile)（搭配 [nginx.conf](nginx.conf) 與 [.dockerignore](.dockerignore)），可直接整合至各類 CI/CD 流水線或容器部署平台（如 Cloud Run、Kubernetes）：
+
+```bash
+# 1. CI 品質檢查階段（於容器內執行 ESLint、TypeScript 型別檢查與 Jest 單元測試）
+docker build --target test .
+
+# 2. 建置正式版映像檔（預設 VITE_BASE_PATH=/，非 root Nginx 監聽 8080 埠）
+docker build -t agy-nihongo:latest .
+
+# 若需部署於子路徑（例如 /AGY-NIHONGO/），可透過 build-arg 覆寫：
+docker build --build-arg VITE_BASE_PATH=/AGY-NIHONGO/ -t agy-nihongo:latest .
+
+# 3. 啟動容器並存取 http://localhost:8080（健康檢查端點：/healthz）
+docker run --rm -p 8080:8080 agy-nihongo:latest
 ```
 
 ## GitHub Pages 自動部署
