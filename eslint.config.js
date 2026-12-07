@@ -46,7 +46,12 @@ export default tseslint.config(
   },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
-    files: ["vite.config.ts", "playwright.config.ts", "e2e/**/*.ts"],
+    files: [
+      "vite.config.ts",
+      "playwright.config.ts",
+      "e2e/**/*.ts",
+      "scripts/**/*.mjs",
+    ],
     languageOptions: {
       ecmaVersion: 2022,
       globals: globals.node,
@@ -58,6 +63,7 @@ export default tseslint.config(
       "vite.config.ts",
       "playwright.config.ts",
       "e2e/**/*.ts",
+      "scripts/**/*.mjs",
     ],
     plugins: {
       "simple-import-sort": simpleImportSort,

@@ -1,5 +1,8 @@
+import { hashSpeechText, normalizeSpeechText } from "@/utils/audioHash";
 import {
+  getPreGeneratedAudioUrl,
   pickJapaneseVoice,
+  setAudioManifestOverride,
   speakJapanese,
   stopSpeaking,
   stripRubyMarkup,
@@ -24,15 +27,29 @@ interface MutableSpeechState {
   paused: boolean;
 }
 
+interface MockAudioInstance {
+  src: string;
+  preload: string;
+  playbackRate: number;
+  preservesPitch: boolean;
+  currentTime: number;
+  onended: (() => void) | null;
+  onerror: (() => void) | null;
+  play: jest.Mock<Promise<void>, []>;
+  pause: jest.Mock<void, []>;
+}
+
 function getMutableSpeechState(): MutableSpeechState {
   return window.speechSynthesis as unknown as MutableSpeechState;
 }
 
 describe("speech utilities", () => {
   const originalUserAgent = navigator.userAgent;
+  const originalAudio = globalThis.Audio;
 
   beforeEach(() => {
     jest.clearAllMocks();
+    setAudioManifestOverride(null);
     Object.defineProperty(navigator, "userAgent", {
       value: originalUserAgent,
       configurable: true,
@@ -45,14 +62,17 @@ describe("speech utilities", () => {
   });
 
   afterEach(() => {
+    stopSpeaking();
+    setAudioManifestOverride(null);
     jest.useRealTimers();
     Object.defineProperty(navigator, "userAgent", {
       value: originalUserAgent,
       configurable: true,
     });
+    globalThis.Audio = originalAudio;
   });
 
-  describe("stripRubyMarkup", () => {
+  describe("stripRubyMarkup & audioHash", () => {
     it("removes ruby and rt furigana tags while keeping kanji text", () => {
       expect(
         stripRubyMarkup(
@@ -71,6 +91,26 @@ describe("speech utilities", () => {
 
     it("returns plain Japanese text unchanged", () => {
       expect(stripRubyMarkup("はじめまして。")).toBe("はじめまして。");
+    });
+
+    it("normalizes whitespace and produces deterministic 16-char hex hashes", () => {
+      expect(normalizeSpeechText("  わたしは   学生です。 \n")).toBe(
+        "わたしは 学生です。",
+      );
+      const h1 = hashSpeechText("わたしは 学生です。");
+      const h2 = hashSpeechText("  わたしは   学生です。 ");
+      expect(h1).toBe(h2);
+      expect(h1).toMatch(/^[0-9a-f]{16}$/);
+      expect(hashSpeechText("こんにちは")).not.toBe(h1);
+    });
+
+    it("resolves pre-generated audio URL when present in manifest", () => {
+      const hash = hashSpeechText("こんにちは");
+      setAudioManifestOverride({ [hash]: `${hash}.mp3` });
+      expect(getPreGeneratedAudioUrl(" こんにちは ")).toBe(
+        `./audio/${hash}.mp3`,
+      );
+      expect(getPreGeneratedAudioUrl("さようなら")).toBeNull();
     });
   });
 
@@ -111,7 +151,7 @@ describe("speech utilities", () => {
     });
   });
 
-  describe("speakJapanese & stopSpeaking", () => {
+  describe("speakJapanese & stopSpeaking (Web Speech API fallback)", () => {
     it("cancels ongoing speech and speaks Japanese at normal rate by default", () => {
       const onStart = jest.fn();
       speakJapanese("わたし", { onStart });
@@ -138,6 +178,7 @@ describe("speech utilities", () => {
 
     it("ignores empty text input", () => {
       speakJapanese("");
+      speakJapanese("   ");
       expect(window.speechSynthesis.speak).not.toHaveBeenCalled();
     });
 
@@ -179,6 +220,86 @@ describe("speech utilities", () => {
       expect(window.speechSynthesis.speak).not.toHaveBeenCalled();
 
       jest.advanceTimersByTime(60);
+      expect(window.speechSynthesis.speak).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("pre-generated static MP3 playback", () => {
+    function installMockAudio(playImpl?: () => Promise<void>): {
+      getInstance: () => MockAudioInstance;
+    } {
+      let instance: MockAudioInstance | null = null;
+      const MockAudio = jest.fn(() => {
+        instance = {
+          src: "",
+          preload: "",
+          playbackRate: 1,
+          preservesPitch: false,
+          currentTime: 0,
+          onended: null,
+          onerror: null,
+          play: jest.fn(playImpl ?? (() => Promise.resolve())),
+          pause: jest.fn(),
+        };
+        return instance;
+      });
+      globalThis.Audio = MockAudio as unknown as typeof Audio;
+      return {
+        getInstance: () => {
+          if (!instance) {
+            throw new Error("MockAudio was not instantiated");
+          }
+          return instance;
+        },
+      };
+    }
+
+    it("plays pre-generated MP3 via HTMLAudioElement and respects slow playbackRate", () => {
+      const { getInstance } = installMockAudio();
+      const hash = hashSpeechText("おはよう");
+      setAudioManifestOverride({ [hash]: `${hash}.mp3` });
+
+      const onStart = jest.fn();
+      const onEnd = jest.fn();
+
+      speakJapanese("おはよう", { slow: true, onStart, onEnd });
+
+      const audio = getInstance();
+      expect(audio.src).toBe(`./audio/${hash}.mp3`);
+      expect(audio.playbackRate).toBe(0.72);
+      expect(audio.preservesPitch).toBe(true);
+      expect(audio.play).toHaveBeenCalledTimes(1);
+      expect(onStart).toHaveBeenCalledTimes(1);
+      expect(window.speechSynthesis.speak).not.toHaveBeenCalled();
+
+      audio.onended?.();
+      expect(onEnd).toHaveBeenCalledTimes(1);
+    });
+
+    it("falls back to Web Speech API when MP3 playback triggers onerror", () => {
+      const { getInstance } = installMockAudio();
+      const hash = hashSpeechText("こんばんは");
+      setAudioManifestOverride({ [hash]: `${hash}.mp3` });
+
+      const onStart = jest.fn();
+      speakJapanese("こんばんは", { onStart });
+
+      expect(window.speechSynthesis.speak).not.toHaveBeenCalled();
+      getInstance().onerror?.();
+
+      expect(window.speechSynthesis.speak).toHaveBeenCalledTimes(1);
+      expect(onStart).toHaveBeenCalledTimes(1);
+    });
+
+    it("falls back to Web Speech API when audio.play() rejects", async () => {
+      installMockAudio(() => Promise.reject(new Error("404 Not Found")));
+      const hash = hashSpeechText("すみません");
+      setAudioManifestOverride({ [hash]: `${hash}.mp3` });
+
+      speakJapanese("すみません");
+      await Promise.resolve();
+      await Promise.resolve();
+
       expect(window.speechSynthesis.speak).toHaveBeenCalledTimes(1);
     });
   });
