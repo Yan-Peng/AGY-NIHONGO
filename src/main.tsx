@@ -2,8 +2,10 @@ import "@/styles/global.css";
 
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { Provider } from "react-redux";
 
 import { App } from "@/App";
+import { store } from "@/store";
 
 const rootEl = document.getElementById("root");
 if (!rootEl) {
@@ -12,6 +14,8 @@ if (!rootEl) {
 
 createRoot(rootEl).render(
   <StrictMode>
-    <App />
+    <Provider store={store}>
+      <App />
+    </Provider>
   </StrictMode>,
 );

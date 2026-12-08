@@ -11,6 +11,7 @@ This document provides context, architecture notes, and coding conventions for A
 ## 2. Tech Stack
 
 - **Core**: React 19 (`^19.3.1`), TypeScript (`^5.6.3`, strict mode), Vite 6 (`^6.0.5`)
+- **State Management**: Redux Toolkit (`@reduxjs/toolkit`) + `react-redux` with listener middleware for `LocalStorage` persistence
 - **Styling**: StyleX (`@stylexjs/stylex` + `@stylexjs/unplugin`) with `@layer reset` (`src/styles/global.css`) and design tokens (`src/styles/tokens.stylex.ts`)
 - **Linting & Formatting**: ESLint 9 Flat Config (`eslint.config.js`), `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`, `eslint-plugin-simple-import-sort`, Prettier (`eslint-plugin-prettier` + `eslint-config-prettier`)
 - **Testing**:
@@ -32,7 +33,7 @@ This document provides context, architecture notes, and coding conventions for A
 ├── src/
 │   ├── components/                     # Header, Sidebar, VocabView, GrammarView, QuizView, Icons
 │   ├── data/                           # lesson-01.ts..lesson-25.ts, syllabus.ts, audioManifest.ts
-│   ├── hooks/                          # useStudyStore.ts (LocalStorage persistence)
+│   ├── store/                          # Redux Toolkit store, studySlice, navigationSlice, typed hooks
 │   ├── styles/                         # global.css, tokens.stylex.ts, layout.ts, shared.ts, cx.ts
 │   ├── test/                           # setupTests.ts, styleMock.cjs, stylexMock.cjs
 │   ├── types/                          # lesson.ts
