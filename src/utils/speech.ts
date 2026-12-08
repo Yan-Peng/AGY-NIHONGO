@@ -23,10 +23,10 @@ export interface SpeakOptions {
   onEnd?: () => void;
 }
 
-interface PitchPreservingAudio extends HTMLAudioElement {
+type PitchPreservingAudio = HTMLAudioElement & {
   preservesPitch?: boolean;
   webkitPreservesPitch?: boolean;
-}
+};
 
 const PREFERRED_JA_VOICE_NAMES = [
   "kyoko",
