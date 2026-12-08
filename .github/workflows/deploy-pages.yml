@@ -41,6 +41,23 @@ jobs:
       - name: Run Jest unit tests
         run: npm test -- --ci
 
+      - name: Cache pre-generated Japanese audio
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/audio
+            src/data/audioManifest.ts
+          key: ja-audio-v1-${{ hashFiles('src/data/lesson-*.ts', 'src/utils/audioHash.ts', 'scripts/extract-speech-texts.mjs', 'scripts/generate-audio.py') }}
+          restore-keys: |
+            ja-audio-v1-
+
+      - name: Pre-generate static Japanese MP3 audio
+        continue-on-error: true
+        run: |
+          python3 -m venv /tmp/tts-venv
+          /tmp/tts-venv/bin/pip install --quiet edge-tts
+          /tmp/tts-venv/bin/python scripts/generate-audio.py --voice ja-JP-NanamiNeural --concurrency 6
+
       - name: Build production bundle
         env:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
